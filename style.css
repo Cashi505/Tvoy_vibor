@@ -697,7 +697,7 @@ input,select{font:inherit;color:inherit}
 }
 .ftr__pill:hover{background:var(--green-dark)}
 .ftr__soc{display:flex;flex-wrap:wrap;justify-content:inherit;gap:12px;margin-top:16px}
-.ftr__soc a,.ftr__links a,.ftr__policy{display:inline-block;padding-block:6px;text-decoration:underline;text-underline-offset:.2em}
+.ftr__soc a,.ftr__links a,.ftr__policy{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:.2em}
 .ftr__links a{display:block}
 .ftr__links .ftr__cap{margin-bottom:10px}
 .ftr__copy{margin-top:16px;font-size:var(--fs-sm);color:rgba(255,255,255,.72)}
@@ -798,7 +798,7 @@ input,select{font:inherit;color:inherit}
   .hdr__in{min-height:76px;gap:12px}
   .hdr__logo img{width:100px;height:auto}
   .city__btn{
-    padding:0 12px;min-height:27px;
+    padding:0 14px;min-height:36px;
     border:1px solid var(--green);border-radius:var(--r-pill);
     font-size:13px;
   }

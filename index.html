@@ -24,6 +24,8 @@
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/img/hero-tuna.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/m-hero-tuna.webp" media="(max-width:900px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -282,7 +284,7 @@
 
     <div class="hero__art" id="day">
       <div class="hero__panel">
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-tuna.webp"><img class="hero__ph hero__ph--tuna"    src="assets/img/hero-tuna.webp"    alt="" loading="eager" width="370" height="462"></picture>
+        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-tuna.webp"><img class="hero__ph hero__ph--tuna"    src="assets/img/hero-tuna.webp"    alt="" loading="eager" fetchpriority="high" width="370" height="462"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-oatmeal.webp"><img class="hero__ph hero__ph--oat"     src="assets/img/hero-oatmeal.webp" alt="" loading="eager" width="341" height="426"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-chicken.webp"><img class="hero__ph hero__ph--chicken" src="assets/img/hero-chicken.webp" alt="" loading="eager" width="371" height="463"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-pasta.webp"><img class="hero__ph hero__ph--pasta"   src="assets/img/hero-pasta.webp"   alt="" loading="eager" width="371" height="464"></picture>
