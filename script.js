@@ -428,6 +428,64 @@
   const lfWebsite = $('#lfWebsite');
 
   let lastFocusBeforeModal = null;
+  let activePromoPrefix = '';
+
+  const PROMO_MODES = {
+    business_quote: {
+      title: 'Запрос коммерческого предложения',
+      sub: 'Подготовим предложение для офиса, спортклуба или мероприятия. На связи ежедневно с 9:00 до 23:00.',
+      label: 'Компания и детали запроса (необязательно)',
+      placeholder: 'Сколько человек, формат питания или дата мероприятия',
+      btn: 'Получить КП',
+      summary: 'Запрос коммерческого предложения',
+      prefix: ''
+    },
+    certificate: {
+      title: 'Подарочный сертификат',
+      sub: 'Сертификат на любой номинал от 1 250 ₽, действует 3 месяца. Отправим в мессенджер сразу после оформления.',
+      label: 'Номинал или программа (необязательно)',
+      placeholder: 'Например: 5 000 ₽ или программа 1 400 ккал на 5 дней',
+      btn: 'Оформить сертификат',
+      summary: 'Подарочный сертификат',
+      prefix: ''
+    },
+    new_year: {
+      title: 'Новогоднее меню',
+      sub: 'Отправим актуальное новогоднее меню с ценами и КБЖУ и поможем оформить предзаказ. На связи ежедневно с 9:00 до 23:00.',
+      label: 'Пожелания по блюдам или дате доставки (необязательно)',
+      placeholder: 'Какие блюда интересуют, на сколько персон или к какой дате',
+      btn: 'Получить меню и оставить заявку',
+      summary: 'Новогодний стол — меню и предзаказ',
+      prefix: 'Новогодний стол'
+    },
+    refer_friend: {
+      title: 'Акция «Приведи друга»',
+      sub: 'При заказе от 7 дней каждый получит +1 день в подарок, до 7 дней - скидка 10% другу. Менеджер оформит бонус и подскажет детали.',
+      label: 'Имя или телефон друга (необязательно)',
+      placeholder: 'Кого хотите пригласить или удобное время звонка',
+      btn: 'Отправить заявку',
+      summary: 'Акция «Приведи друга»',
+      prefix: 'Акция «Приведи друга»'
+    },
+    birthday: {
+      title: 'Подарок ко Дню Рождения',
+      sub: '+1 день в подарок при заказе от 7 дней или скидка 10% при заказе до 7 дней. Действует за день до и день после Дня Рождения.',
+      label: 'Дата Дня Рождения или желаемая программа (необязательно)',
+      placeholder: 'Например: 15 декабря, 1 400 ккал на 7 дней',
+      btn: 'Получить подарок',
+      summary: 'Акция ко Дню Рождения',
+      prefix: 'Акция ко Дню Рождения'
+    },
+    callback: {
+      title: 'Оставить заявку',
+      sub: 'Поможем подобрать рацион и согласуем график доставки. На связи ежедневно с 9:00 до 23:00.',
+      label: 'Ваш вопрос (необязательно)',
+      placeholder: 'Напишите, что подсказать',
+      btn: 'Отправить заявку',
+      summary: 'Вопрос о питании или доставке',
+      prefix: ''
+    }
+  };
 
   function formatPhoneMask(raw) {
     let digits = String(raw || '').replace(/\D/g, '');
@@ -479,10 +537,13 @@
     lfCity.value = state.city;
 
     const isOrderMode = mode === 'order' || mode === 'trial';
-    lfType.value = mode;
-    lfRequestType.value = mode === 'business_quote' ? 'business_quote' : '';
+    const isBusinessQuote = mode === 'business_quote';
+    const serverType = isOrderMode ? mode : (isBusinessQuote ? 'business_quote' : (mode === 'certificate' ? 'certificate' : 'callback'));
+    lfType.value = serverType;
+    lfRequestType.value = isBusinessQuote ? 'business_quote' : '';
 
     if (isOrderMode) {
+      activePromoPrefix = '';
       const program = currentProgram();
       const tariff = selectedTariff();
       const isTrial = Boolean(tariff.trial);
@@ -511,6 +572,8 @@
       lfCommentWrap.hidden = true;
       leadFormSubmitText.textContent = 'Оформить заказ';
     } else {
+      const cfg = PROMO_MODES[mode] || PROMO_MODES.callback;
+      activePromoPrefix = cfg.prefix || '';
       lfKcal.value = '';
       lfDays.value = '';
       lfCityWrap.hidden = false;
@@ -521,28 +584,12 @@
       leadModalSummary.hidden = true;
       leadModalSummary.innerHTML = '';
 
-      if (mode === 'business_quote') {
-        leadModalTitle.textContent = 'Запрос коммерческого предложения';
-        leadModalSub.textContent = 'Подготовим предложение для офиса, спортклуба или мероприятия. На связи ежедневно с 9:00 до 23:00.';
-        lfCommentLabel.textContent = 'Компания и детали запроса (необязательно)';
-        lfComment.placeholder = 'Сколько человек, формат питания или дата мероприятия';
-        leadFormSubmitText.textContent = 'Получить КП';
-        showOrderSummary(`${state.city}, Запрос коммерческого предложения`);
-      } else if (mode === 'certificate') {
-        leadModalTitle.textContent = 'Подарочный сертификат';
-        leadModalSub.textContent = 'Сертификат на любой номинал от 1 250 ₽, действует 3 месяца. Отправим в мессенджер сразу после оформления.';
-        lfCommentLabel.textContent = 'Номинал или программа (необязательно)';
-        lfComment.placeholder = 'Например: 5 000 ₽ или программа 1 400 ккал на 5 дней';
-        leadFormSubmitText.textContent = 'Оформить сертификат';
-        showOrderSummary(`${state.city}, Подарочный сертификат`);
-      } else {
-        leadModalTitle.textContent = 'Оставить заявку';
-        leadModalSub.textContent = 'Поможем подобрать рацион и согласуем график доставки. На связи ежедневно с 9:00 до 23:00.';
-        lfCommentLabel.textContent = 'Ваш вопрос (необязательно)';
-        lfComment.placeholder = 'Напишите, что подсказать';
-        leadFormSubmitText.textContent = 'Отправить заявку';
-        showOrderSummary(`${state.city}, Вопрос о питании или доставке`);
-      }
+      leadModalTitle.textContent = cfg.title;
+      leadModalSub.textContent = cfg.sub;
+      lfCommentLabel.textContent = cfg.label;
+      lfComment.placeholder = cfg.placeholder;
+      leadFormSubmitText.textContent = cfg.btn;
+      showOrderSummary(`${state.city}, ${cfg.summary}`);
     }
 
     leadModal.hidden = false;
@@ -679,6 +726,11 @@
         return;
       }
 
+      const rawComment = isOrderMode ? '' : lfComment.value.trim();
+      const commentVal = (!isOrderMode && activePromoPrefix)
+        ? (rawComment ? `${activePromoPrefix}: ${rawComment}` : activePromoPrefix)
+        : rawComment;
+
       const payload = Object.assign({
         type,
         request_type: lfRequestType.value,
@@ -688,7 +740,7 @@
         contact_method: contactVal,
         address: isOrderMode ? addressVal : '',
         promocode: isOrderMode ? lfPromo.value.trim() : '',
-        comment: isOrderMode ? '' : lfComment.value.trim(),
+        comment: commentVal,
         kcal: isOrderMode ? Number(lfKcal.value) : 0,
         days: isOrderMode ? Number(lfDays.value) : 0,
         consent: true,
@@ -828,6 +880,305 @@
   }
 
   makeCarousel($('#revCarousel'), 'rev__slide--side');
+
+  /* =======================================================
+     КАРУСЕЛЬ БАННЕРОВ АКЦИЙ (в стиле Сушиселл)
+     ======================================================= */
+  function selectTariffDaysAndScroll(targetDays) {
+    const match = currentTariffs().find(t => t.days === targetDays);
+    if (match) {
+      state.days = match.days;
+      renderDays();
+      renderTotal();
+    }
+    goToMenu();
+  }
+
+  function initPromoCarousel() {
+    const section = $('#promos');
+    const viewport = $('#promosViewport');
+    const track = $('#promosTrack');
+    const dotsWrap = $('#promosDots');
+    const prevBtn = $('#promosPrev');
+    const nextBtn = $('#promosNext');
+    if (!section || !viewport || !track || !dotsWrap) return;
+
+    const now = Date.now();
+    Array.from(track.children).forEach(slide => {
+      const exp = slide.dataset.expires;
+      if (exp) {
+        const ts = Date.parse(exp);
+        if (Number.isFinite(ts) && ts <= now) slide.remove();
+      }
+    });
+
+    const realSlides = Array.from(track.children);
+    const count = realSlides.length;
+    if (!count) {
+      section.hidden = true;
+      return;
+    }
+
+    realSlides.forEach((slide, idx) => {
+      slide.dataset.realIndex = String(idx);
+    });
+
+    if (count === 1) {
+      realSlides[0].classList.add('is-active');
+      if (prevBtn) prevBtn.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+      dotsWrap.hidden = true;
+    }
+
+    const clonesCount = count > 1 ? Math.min(2, count) : 0;
+    const makeClone = (srcSlide) => {
+      const clone = srcSlide.cloneNode(true);
+      clone.classList.remove('is-active');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.clone = 'true';
+      const card = $('.promos__card', clone);
+      if (card) card.setAttribute('tabindex', '-1');
+      const img = $('img', clone);
+      if (img) {
+        img.loading = 'eager';
+        img.removeAttribute('fetchpriority');
+      }
+      return clone;
+    };
+
+    if (clonesCount > 0) {
+      const headClones = realSlides.slice(-clonesCount).map(makeClone);
+      const tailClones = realSlides.slice(0, clonesCount).map(makeClone);
+      headClones.reverse().forEach(c => track.insertBefore(c, track.firstChild));
+      tailClones.forEach(c => track.appendChild(c));
+    }
+
+    const allSlides = Array.from(track.children);
+    let trackIdx = clonesCount;
+    let realIdx = 0;
+    let isHovered = false;
+    let isFocused = false;
+    let isDragging = false;
+    let suppressClickUntil = 0;
+
+    dotsWrap.innerHTML = realSlides.map((s, i) => `
+      <button class="promos__dot${i === 0 ? ' is-active' : ''}" type="button"
+              role="tab" aria-selected="${i === 0}"
+              aria-label="Слайд ${i + 1} из ${count}" data-dot="${i}"></button>
+    `).join('');
+    const dots = $$('.promos__dot', dotsWrap);
+
+    function slideMetrics() {
+      const first = allSlides[0];
+      const w = first ? first.getBoundingClientRect().width : 0;
+      const gap = parseFloat(getComputedStyle(track).gap || '0') || 0;
+      return { w, gap, vpW: viewport.clientWidth };
+    }
+
+    function calcX(idx) {
+      const { w, gap, vpW } = slideMetrics();
+      return (vpW - w) / 2 - idx * (w + gap);
+    }
+
+    function applyPosition(instant) {
+      const { w } = slideMetrics();
+      if (!w) return;
+      if (instant) track.classList.add('is-instant');
+      track.style.transform = `translate3d(${calcX(trackIdx).toFixed(2)}px, 0, 0)`;
+      if (instant) {
+        void track.offsetWidth;
+        track.classList.remove('is-instant');
+      }
+    }
+
+    function syncIndicators() {
+      realIdx = ((trackIdx - clonesCount) % count + count) % count;
+      allSlides.forEach((slide, i) => {
+        const isExact = i === trackIdx;
+        const isMirror = Number(slide.dataset.realIndex) === realIdx &&
+          (trackIdx < clonesCount || trackIdx >= clonesCount + count);
+        slide.classList.toggle('is-active', isExact || isMirror);
+      });
+      dots.forEach((dot, i) => {
+        const active = i === realIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function normalizeLoop() {
+      if (!clonesCount) return;
+      if (trackIdx < clonesCount) {
+        trackIdx += count;
+        applyPosition(true);
+        syncIndicators();
+      } else if (trackIdx >= clonesCount + count) {
+        trackIdx -= count;
+        applyPosition(true);
+        syncIndicators();
+      }
+    }
+
+    function goToTrack(nextIdx, instant) {
+      if (count < 2) return;
+      normalizeLoop();
+      const minIdx = 0;
+      const maxIdx = allSlides.length - 1;
+      trackIdx = Math.max(minIdx, Math.min(maxIdx, nextIdx));
+      syncIndicators();
+      applyPosition(Boolean(instant));
+    }
+
+    function step(delta) {
+      if (count < 2) return;
+      normalizeLoop();
+      goToTrack(trackIdx + delta, false);
+    }
+
+    track.addEventListener('transitionend', e => {
+      if (e.target !== track || e.propertyName !== 'transform') return;
+      normalizeLoop();
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { step(-1); resetAutoplay(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { step(1); resetAutoplay(); });
+
+    dotsWrap.addEventListener('click', e => {
+      const dot = e.target.closest('[data-dot]');
+      if (!dot) return;
+      const targetReal = Number(dot.dataset.dot);
+      goToTrack(clonesCount + targetReal, false);
+      resetAutoplay();
+    });
+
+    section.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); resetAutoplay(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); resetAutoplay(); }
+    });
+
+    /* свайп / перетаскивание */
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let baseX = 0;
+    let lastDx = 0;
+
+    viewport.addEventListener('pointerdown', e => {
+      if (count < 2 || e.button !== 0) return;
+      normalizeLoop();
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseX = calcX(trackIdx);
+      lastDx = 0;
+      isDragging = false;
+    });
+
+    viewport.addEventListener('pointermove', e => {
+      if (pointerId !== e.pointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!isDragging) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+          isDragging = true;
+          viewport.classList.add('is-dragging');
+          track.classList.add('is-instant');
+          try { viewport.setPointerCapture(pointerId); } catch (_) {}
+        } else if (Math.abs(dy) > 10) {
+          pointerId = null;
+          return;
+        } else {
+          return;
+        }
+      }
+      lastDx = dx;
+      track.style.transform = `translate3d(${(baseX + dx).toFixed(2)}px, 0, 0)`;
+    });
+
+    function finishDrag(e) {
+      if (pointerId !== e.pointerId) return;
+      const wasDragging = isDragging;
+      pointerId = null;
+      isDragging = false;
+      viewport.classList.remove('is-dragging');
+      track.classList.remove('is-instant');
+      if (!wasDragging) return;
+      suppressClickUntil = Date.now() + 260;
+      const { w } = slideMetrics();
+      const threshold = Math.min(60, w * 0.18);
+      if (Math.abs(lastDx) > threshold) {
+        step(lastDx < 0 ? 1 : -1);
+      } else {
+        applyPosition(false);
+      }
+      resetAutoplay();
+    }
+
+    viewport.addEventListener('pointerup', finishDrag);
+    viewport.addEventListener('pointercancel', finishDrag);
+
+    /* клик по слайду: соседний прокручиваем в центр, центральный запускает CTA */
+    track.addEventListener('click', e => {
+      const card = e.target.closest('.promos__card');
+      if (!card) return;
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        return;
+      }
+      const slide = card.closest('.promos__slide');
+      const clickedIdx = allSlides.indexOf(slide);
+      if (clickedIdx !== -1 && !slide.classList.contains('is-active')) {
+        e.preventDefault();
+        goToTrack(clickedIdx, false);
+        resetAutoplay();
+        return;
+      }
+
+      const action = card.dataset.bannerAction;
+      if (action === 'new_year' || action === 'business_quote' || action === 'refer_friend' || action === 'birthday') {
+        e.preventDefault();
+        openLeadModal(action);
+      } else if (action === 'trial') {
+        e.preventDefault();
+        selectTariffDaysAndScroll(2);
+      } else if (action === 'permanent_gift') {
+        e.preventDefault();
+        selectTariffDaysAndScroll(14);
+      }
+    });
+
+    /* автопрокрутка 6с с паузой */
+    const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer = null;
+    function tick() {
+      if (count < 2 || isHovered || isFocused || isDragging || document.hidden ||
+          document.body.classList.contains('is-modal-open') || motionReduced.matches) {
+        return;
+      }
+      step(1);
+    }
+    function resetAutoplay() {
+      if (timer) clearInterval(timer);
+      if (count > 1) timer = setInterval(tick, 6000);
+    }
+
+    section.addEventListener('mouseenter', () => { isHovered = true; });
+    section.addEventListener('mouseleave', () => { isHovered = false; });
+    section.addEventListener('focusin', () => { isFocused = true; });
+    section.addEventListener('focusout', e => {
+      if (!section.contains(e.relatedTarget)) isFocused = false;
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) resetAutoplay();
+    });
+
+    window.addEventListener('resize', () => applyPosition(true));
+    syncIndicators();
+    applyPosition(true);
+    resetAutoplay();
+  }
+
+  initPromoCarousel();
 
   /* =======================================================
      FAQ

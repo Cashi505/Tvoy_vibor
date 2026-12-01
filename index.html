@@ -24,8 +24,8 @@
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/img/hero-tuna.webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/m-hero-tuna.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banners/ny-table-pc.webp" media="(min-width:641px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banners/ny-table-mob.webp" media="(max-width:640px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -235,6 +235,71 @@
 
 <main>
 
+<!-- ================= АКЦИИ И БАННЕРЫ ================= -->
+<section class="promos" id="promos" aria-roledescription="carousel" aria-label="Актуальные акции и предложения">
+  <div class="promos__viewport" id="promosViewport">
+    <div class="promos__track" id="promosTrack">
+      <div class="promos__slide is-active" data-banner-id="ny-table" data-expires="2027-01-01T00:00:00+05:00" role="group" aria-roledescription="slide" aria-label="1 из 6: Новогодний стол">
+        <button class="promos__card" type="button" data-banner-action="new_year" aria-label="Накроем ваш новогодний стол. Посмотреть блюда и оставить заявку">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/ny-table-mob.webp">
+            <img src="assets/banners/ny-table-pc.webp" alt="Накроем ваш новогодний стол: самые популярные блюда в современной подаче. Посмотреть блюда и оставить заявку" width="1800" height="562" loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+        </button>
+      </div>
+      <div class="promos__slide" data-banner-id="trial-15" role="group" aria-roledescription="slide" aria-label="2 из 6: Пробные 2 дня со скидкой 15%">
+        <a class="promos__card" href="#menu" data-banner-action="trial" aria-label="Сомневаетесь? Попробуйте! Закажите любой рацион на 2 дня со скидкой 15%">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/trial-15-mob.webp">
+            <img src="assets/banners/trial-15-pc.webp" alt="Сомневаетесь? Попробуйте! Закажите любой рацион на 2 дня со скидкой 15%" width="1800" height="562" loading="eager" decoding="async">
+          </picture>
+        </a>
+      </div>
+      <div class="promos__slide" data-banner-id="permanent-gift" role="group" aria-roledescription="slide" aria-label="3 из 6: Постоянная акция — дни в подарок">
+        <a class="promos__card" href="#menu" data-banner-action="permanent_gift" aria-label="Постоянная акция: +2 дня в подарок при заказе рациона на 14 дней и +6 дней при заказе на 30 дней">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/permanent-gift-mob.webp">
+            <img src="assets/banners/permanent-gift-pc.webp" alt="Постоянная акция: +2 дня в подарок при заказе рациона на 14 дней, +6 дней при заказе на 30 дней" width="1800" height="562" loading="lazy" decoding="async">
+          </picture>
+        </a>
+      </div>
+      <div class="promos__slide" data-banner-id="business-kp" role="group" aria-roledescription="slide" aria-label="4 из 6: Партнёрам и бизнесу">
+        <button class="promos__card" type="button" data-banner-action="business_quote" aria-label="Партнёрам и бизнесу: опт и реализация, обеды в офис, кейтеринг и фуршеты. Получить КП">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/business-kp-mob.webp">
+            <img src="assets/banners/business-kp-pc.webp" alt="Партнёрам и бизнесу: опт и реализация, обеды в офис, кейтеринг и фуршеты. Получить КП" width="1800" height="562" loading="lazy" decoding="async">
+          </picture>
+        </button>
+      </div>
+      <div class="promos__slide" data-banner-id="refer-friend" role="group" aria-roledescription="slide" aria-label="5 из 6: Акция Приведи друга">
+        <button class="promos__card" type="button" data-banner-action="refer_friend" aria-label="Акция Приведи друга: каждый получит +1 день в подарок от 7 дней или скидку 10% другу до 7 дней">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/refer-friend-mob.webp">
+            <img src="assets/banners/refer-friend-pc.webp" alt="Акция Приведи друга: вместе вкуснее и выгоднее! +1 день в подарок при покупке от 7 дней и скидка 10% другу до 7 дней" width="1800" height="562" loading="lazy" decoding="async">
+          </picture>
+        </button>
+      </div>
+      <div class="promos__slide" data-banner-id="birthday" role="group" aria-roledescription="slide" aria-label="6 из 6: Акция ко Дню Рождения">
+        <button class="promos__card" type="button" data-banner-action="birthday" aria-label="День Рождения? +1 день в подарок при заказе от 7 дней или скидка 10% до 7 дней">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/banners/birthday-mob.webp">
+            <img src="assets/banners/birthday-pc.webp" alt="День Рождения? При заказе от 7 дней +1 день в подарок, до 7 дней скидка 10%. Действует за день до и день после" width="1800" height="562" loading="eager" decoding="async">
+          </picture>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="promos__controls container">
+    <button class="promos__arrow promos__arrow--prev" id="promosPrev" type="button" aria-label="Предыдущий баннер">
+      <svg width="10" height="18" viewBox="0 0 19 41" fill="none" aria-hidden="true"><path d="M17.1312 1.5L1.78211 19.727C1.40597 20.1737 1.40597 20.8263 1.78211 21.273L17.1312 39.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="promos__dots" id="promosDots" role="tablist" aria-label="Выбор баннера"></div>
+    <button class="promos__arrow promos__arrow--next" id="promosNext" type="button" aria-label="Следующий баннер">
+      <svg width="10" height="18" viewBox="0 0 19 41" fill="none" aria-hidden="true"><path d="M1.5 39.5L16.8491 21.273C17.2252 20.8263 17.2252 20.1737 16.8491 19.727L1.5 1.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</section>
+
 <!-- ================= HERO ================= -->
 <section class="hero" id="hero">
   <div class="hero__in container">
@@ -284,7 +349,7 @@
 
     <div class="hero__art" id="day">
       <div class="hero__panel">
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-tuna.webp"><img class="hero__ph hero__ph--tuna"    src="assets/img/hero-tuna.webp"    alt="" loading="eager" fetchpriority="high" width="370" height="462"></picture>
+        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-tuna.webp"><img class="hero__ph hero__ph--tuna"    src="assets/img/hero-tuna.webp"    alt="" loading="eager" width="370" height="462"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-oatmeal.webp"><img class="hero__ph hero__ph--oat"     src="assets/img/hero-oatmeal.webp" alt="" loading="eager" width="341" height="426"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-chicken.webp"><img class="hero__ph hero__ph--chicken" src="assets/img/hero-chicken.webp" alt="" loading="eager" width="371" height="463"></picture>
         <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-pasta.webp"><img class="hero__ph hero__ph--pasta"   src="assets/img/hero-pasta.webp"   alt="" loading="eager" width="371" height="464"></picture>
