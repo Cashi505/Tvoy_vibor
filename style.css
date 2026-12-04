@@ -1188,6 +1188,7 @@ input,select{font:inherit;color:inherit}
   .chip--kcal{min-height:87px}
 
   .cfg__row{padding:38px 0 34px}
+  .cfg__row:last-of-type{padding-bottom:20px}
   /* в мобильном фрейме подпись строки конфигуратора 20px/700 */
   .cfg__label{font-size:20px;font-weight:700}
   .cfg__meals{margin-top:20px}
@@ -1208,7 +1209,7 @@ input,select{font:inherit;color:inherit}
   .day-chip{width:auto;min-height:122px}
   /* в мобильном фрейме цена в чипе 24px */
   .day-chip__price{font-size:24px}
-  .cfg__total{margin-top:55px}
+  .cfg__total{margin-top:22px}
   .cfg__submit,.faq__cta,.steps__cta,.rev__cta,.gift__cta,.calc__cta{
     width:min(var(--m-btn), 100%);margin-inline:auto;
   }
