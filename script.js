@@ -195,6 +195,11 @@
       option.setAttribute('aria-selected', String(option.dataset.city === name));
     });
     $('#ftrInstagram').href = INSTAGRAM[name];
+    $$('a[href^="/novogodnee-menu/"]').forEach(link => {
+      link.href = name === 'Нефтеюганск'
+        ? `/novogodnee-menu/?city=${encodeURIComponent(name)}`
+        : '/novogodnee-menu/';
+    });
     showOrderSummary('');
     const trialPrices = Object.values(TARIFFS[name]).map(tariffs => tariffs[0].price);
     $('#heroTrialPrice').textContent = money(Math.min(...trialPrices));
@@ -251,7 +256,10 @@
   /* подсветка активного пункта меню */
   const navLinks = $$('.hdr__nav a');
   const sections = navLinks
-    .map(a => ({ link: a, el: $(a.getAttribute('href')) }))
+    .map(a => {
+      const href = a.getAttribute('href') || '';
+      return { link: a, el: href.startsWith('#') ? $(href) : null };
+    })
     .filter(s => s.el);
   function spyNav() {
     const line = window.scrollY + window.innerHeight * 0.35;

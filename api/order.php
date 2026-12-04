@@ -353,7 +353,7 @@ $phoneRaw = tv_str($input, 'phone', 40);
 $contactMethod = tv_str($input, 'contact_method', 32);
 $address = tv_str($input, 'address', 240);
 $promocode = tv_str($input, 'promocode', 64);
-$comment = tv_str($input, 'comment', 400);
+$comment = tv_str($input, 'comment', 1500);
 $consentRaw = isset($input['consent']) ? $input['consent'] : false;
 $consent = ($consentRaw === true || $consentRaw === 'true' || $consentRaw === '1' || $consentRaw === 1 || $consentRaw === 'on');
 
