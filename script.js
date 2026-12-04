@@ -679,10 +679,10 @@
         <p>Серверный обработчик заявок работает на основном хостинге Beget (vibiraiedu.ru). На статическом превью Vercel заявки не отправляются.</p>
         <p class="modal__state-meta">Для оформления сейчас выберите удобный канал связи:</p>
         <div class="modal__state-channels">
-          <a class="btn btn--primary" target="_blank" rel="noopener" href="https://t.me/tvoivibor86">Telegram</a>
-          <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=79026909192">WhatsApp</a>
-          <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://max.ru/u/f9LHodD0cOKBiwwO8ZmB5mFTm1brSR5f_rtA6RkVhMMDr-h_zGhriRjhoVQ">MAX</a>
-          <a class="btn btn--ghost" href="tel:+79026909192">8 (902) 690-91-92</a>
+          <a class="msg-btn msg-btn--light msg-btn--tg" target="_blank" rel="noopener" href="https://t.me/tvoivibor86"><img src="/assets/icons/social-tg.svg" alt="" width="28" height="28" aria-hidden="true"><span>Telegram</span></a>
+          <a class="msg-btn msg-btn--light msg-btn--wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=79026909192"><img src="/assets/icons/social-wa.svg" alt="" width="28" height="28" aria-hidden="true"><span>WhatsApp</span></a>
+          <a class="msg-btn msg-btn--light msg-btn--max" target="_blank" rel="noopener" href="https://max.ru/u/f9LHodD0cOKBiwwO8ZmB5mFTm1brSR5f_rtA6RkVhMMDr-h_zGhriRjhoVQ"><img src="/assets/icons/social-max.svg" alt="" width="28" height="28" aria-hidden="true"><span>MAX</span></a>
+          <a class="call-btn call-btn--light" href="tel:+79026909192"><span class="call-btn__ico" aria-hidden="true"><img src="/assets/icons/ic-phone.svg" alt="" width="15" height="15"></span><strong class="call-btn__num">8 (902) 690-91-92</strong></a>
         </div>
       </div>
       <button class="btn btn--ghost modal__submit" type="button" data-modal-close>Закрыть</button>

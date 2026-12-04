@@ -63,15 +63,7 @@
       margin-top:28px;
     }
     .err404__actions .btn{min-width:210px}
-    .err404__phone{
-      display:inline-block;
-      margin-top:20px;
-      font-size:14px;
-      color:var(--ink-54);
-      text-decoration:underline;
-      text-underline-offset:.2em;
-    }
-    .err404__phone:hover{color:var(--green-dark)}
+    .err404__call{margin-top:22px}
     @media (max-width:520px){
       .err404__actions{flex-direction:column}
       .err404__actions .btn{width:100%}
@@ -94,7 +86,10 @@
         </a>
         <a class="btn btn--ghost" href="/#menu">Подобрать рацион</a>
       </div>
-      <a class="err404__phone" href="tel:+79026909192">Нужна помощь? 8 (902) 690-91-92</a>
+      <a class="call-btn call-btn--light err404__call" href="tel:+79026909192">
+        <span class="call-btn__ico" aria-hidden="true"><img src="/assets/icons/ic-phone.svg" alt="" width="15" height="15"></span>
+        <strong class="call-btn__num">Нужна помощь? 8 (902) 690-91-92</strong>
+      </a>
     </section>
   </main>
 </body>
