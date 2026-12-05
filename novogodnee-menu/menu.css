@@ -3,6 +3,8 @@
    Поверх базовых токенов и компонентов /style.css
    ========================================================= */
 
+body { overflow-x: clip; }
+
 .ny-main { padding-bottom: 64px; }
 
 .ny-hdr-btn {
@@ -43,10 +45,10 @@
 .ny-hero__box {
   margin-top: 10px;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 340px);
-  gap: clamp(18px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 460px);
+  gap: clamp(24px, 3.2vw, 48px);
   align-items: center;
-  padding: clamp(22px, 3vw, 38px);
+  padding: clamp(26px, 3vw, 42px);
   border-radius: var(--r-big);
   background: linear-gradient(135deg, #f3f2ef 0%, #eaf3e8 100%);
   border: 1px solid rgba(49, 165, 51, .16);
@@ -77,36 +79,40 @@
 }
 
 .ny-conditions {
-  margin-top: 18px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 14px 16px;
 }
 .ny-cond {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, .9);
-  border: 1px solid rgba(49, 165, 51, .22);
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid rgba(26, 26, 26, .08);
+  border-left: 4px solid var(--green);
+  box-shadow: 0 4px 14px rgba(20, 36, 20, .05);
 }
 .ny-cond b {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
-  color: var(--green-dark);
-  line-height: 1.2;
+  color: #1b691c;
+  line-height: 1.25;
 }
 .ny-cond span {
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: var(--ink-54);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #2a312a;
 }
 
 .ny-hero__media {
-  border-radius: 22px;
+  width: 100%;
+  border-radius: 26px;
   overflow: hidden;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, .09);
+  box-shadow: 0 18px 40px rgba(24, 42, 24, .12);
   aspect-ratio: 890 / 850;
   background: #ececeb;
 }
@@ -524,15 +530,15 @@
 
 /* Мобильная нижняя панель */
 .ny-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
+  position: sticky;
   bottom: 0;
+  width: 100%;
+  margin-top: 24px;
   z-index: 55;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, .96);
-  border-top: 1px solid var(--line);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, .08);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, .98);
+  border-top: 1px solid rgba(26, 26, 26, .1);
+  box-shadow: 0 -8px 24px rgba(18, 32, 18, .08);
   backdrop-filter: blur(8px);
 }
 .ny-bar[hidden] { display: none; }
@@ -545,8 +551,8 @@
   gap: 12px;
 }
 .ny-bar__info { display: grid; gap: 2px; }
-.ny-bar__info b { font-size: 14px; font-weight: 800; }
-.ny-bar__info span { font-size: 14px; font-weight: 800; color: var(--green-dark); }
+.ny-bar__info b { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.ny-bar__info span { font-size: 16px; font-weight: 800; color: #1b691c; }
 .ny-bar__btn {
   min-height: 44px;
   padding: 0 18px;
@@ -636,13 +642,18 @@
   .ny-bar { display: none !important; }
 }
 @media (max-width: 1279px) {
+  .ny-hero__box { grid-template-columns: minmax(0, 1.1fr) minmax(300px, 380px); }
   .ny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1024px) {
   .ny-layout { grid-template-columns: 1fr; }
   .ny-cart { display: none; }
-  .ny-main { padding-bottom: 92px; }
+  .ny-main { padding-bottom: 40px; }
+  body.has-ny-bar .ny-main { padding-bottom: 0; }
   body.has-ny-bar .cookie { bottom: 84px; }
+}
+@media (max-width: 900px) {
+  .ftr { padding-top: 48px; }
 }
 @media (max-width: 820px) {
   .ny-hero__box { grid-template-columns: 1fr; }
@@ -652,7 +663,10 @@
   .ny-hdr-btn { display: none; }
   .ny-hero__box { padding: 18px; border-radius: 22px; }
   .ny-hero__media { max-width: 220px; }
-  .ny-conditions { grid-template-columns: 1fr; gap: 8px; }
+  .ny-conditions { grid-template-columns: 1fr; gap: 10px; }
+  .ny-cond { padding: 13px 16px; }
+  .ny-cond b { font-size: 15px; }
+  .ny-cond span { font-size: 14px; }
   .ny-tabs { gap: 8px; }
   .ny-tab { min-height: 38px; padding: 0 12px; font-size: 13.5px; }
   .ny-grid { gap: 12px; }
