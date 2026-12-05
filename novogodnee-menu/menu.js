@@ -6,7 +6,7 @@
 
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
-  const money = n => Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
+  const money = n => Number(n || 0).toLocaleString('ru-RU').replace(/\s+/g, '\u00a0') + '\u00a0₽';
 
   const MIN_WEIGHT_G = 500;
   const STEP_WEIGHT_G = 100;
