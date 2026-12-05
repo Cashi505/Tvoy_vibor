@@ -52,8 +52,7 @@
   border: 1px solid rgba(49, 165, 51, .16);
 }
 .ny-hero__badge {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
   padding: 6px 14px;
   border-radius: var(--r-pill);
   background: var(--white);
@@ -76,17 +75,33 @@
   font-size: clamp(15px, 1.25vw, 18px);
   color: var(--ink);
 }
-.ny-draft-note {
-  margin-top: 16px;
-  padding: 12px 16px;
+
+.ny-conditions {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ny-cond {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, .86);
-  border: 1px solid rgba(49, 165, 51, .28);
-  font-size: 13.5px;
-  line-height: 1.45;
+  background: rgba(255, 255, 255, .9);
+  border: 1px solid rgba(49, 165, 51, .22);
+}
+.ny-cond b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--green-dark);
+  line-height: 1.2;
+}
+.ny-cond span {
+  font-size: 12.5px;
+  line-height: 1.35;
   color: var(--ink-54);
 }
-.ny-draft-note b { color: var(--ink); }
 
 .ny-hero__media {
   border-radius: 22px;
@@ -192,13 +207,13 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  min-width: 28px;
+  min-width: 34px;
   height: 28px;
-  padding: 0 9px;
+  padding: 0 10px;
   border-radius: 999px;
   background: var(--green);
   color: var(--white);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -226,37 +241,113 @@
   line-height: 1.25;
   color: var(--ink);
 }
-.ny-card__meta {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ink-54);
-}
-.ny-card__foot {
+.ny-card__prices {
+  margin-top: 10px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 14px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
 }
 .ny-card__price {
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
+  line-height: 1.2;
   white-space: nowrap;
   color: var(--ink);
 }
+.ny-card__price span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-54);
+}
+.ny-card__price-kg {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--green-dark);
+}
+.ny-card__min {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-54);
+}
 
+.ny-card__actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
 .ny-add {
   min-height: 40px;
-  padding: 0 18px;
-  font-size: 14px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  width: 100%;
+}
+.ny-quick-kg {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(49, 165, 51, .42);
+  background: #edf7ed;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease);
+}
+.ny-quick-kg:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+
+.ny-card__ctrl {
+  margin-top: auto;
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.ny-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ny-preset {
+  min-height: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #f7f8f7;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.ny-preset:hover { border-color: var(--green); }
+.ny-preset.is-on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.ny-card__subsum {
+  font-size: 13.5px;
+  color: var(--ink-54);
+}
+.ny-card__subsum b {
+  color: var(--green-dark);
+  font-weight: 800;
 }
 
 .ny-stepper {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 4px;
+  width: 100%;
   height: 40px;
   padding: 3px;
   border-radius: var(--r-pill);
@@ -269,6 +360,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
+  flex: none;
   border-radius: 50%;
   background: var(--white);
   color: var(--green-dark);
@@ -279,10 +371,11 @@
 }
 .ny-step-btn:hover { background: var(--green); color: var(--white); }
 .ny-step-qty {
-  min-width: 24px;
+  min-width: 44px;
   text-align: center;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
+  white-space: nowrap;
   color: var(--ink);
 }
 
@@ -320,6 +413,19 @@
   color: var(--ink-54);
 }
 .ny-cart__city b { color: var(--green-dark); }
+
+.ny-city-warn {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff6e5;
+  border: 1px solid #f0cb84;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #6f4908;
+}
+.ny-city-warn--modal { margin-top: 0; }
+
 .ny-cart__empty {
   margin-top: 16px;
   padding: 18px 16px;
@@ -361,8 +467,9 @@
   align-items: center;
   gap: 6px;
 }
-.ny-cart__item-ctrl .ny-stepper { height: 34px; }
+.ny-cart__item-ctrl .ny-stepper { width: auto; height: 34px; }
 .ny-cart__item-ctrl .ny-step-btn { width: 26px; height: 26px; font-size: 16px; }
+.ny-cart__item-ctrl .ny-step-qty { font-size: 13px; min-width: 40px; }
 .ny-cart__del {
   width: 28px;
   height: 28px;
@@ -394,6 +501,11 @@
   font-weight: 700;
 }
 .ny-cart__row--sum b { font-size: 21px; font-weight: 800; color: var(--green-dark); }
+.ny-cart__row--prepay {
+  font-size: 14px;
+  color: var(--ink);
+}
+.ny-cart__row--prepay b { color: var(--green-dark); font-weight: 800; }
 .ny-cart__note {
   margin-top: 6px;
   font-size: 12px;
@@ -433,15 +545,15 @@
   gap: 12px;
 }
 .ny-bar__info { display: grid; gap: 2px; }
-.ny-bar__info b { font-size: 15px; font-weight: 800; }
-.ny-bar__info span { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+.ny-bar__info b { font-size: 14px; font-weight: 800; }
+.ny-bar__info span { font-size: 14px; font-weight: 800; color: var(--green-dark); }
 .ny-bar__btn {
   min-height: 44px;
   padding: 0 18px;
   font-size: 14px;
 }
 
-/* Содержимое корзины в модалке */
+/* Содержимое корзины и даты в модалке */
 .ny-modal__dialog { max-width: 580px; }
 .ny-modal__cart {
   margin-top: 14px;
@@ -465,6 +577,9 @@
   align-items: center;
   font-size: 13.5px;
 }
+.ny-modal__row .ny-stepper { width: auto; height: 34px; }
+.ny-modal__row .ny-step-btn { width: 26px; height: 26px; font-size: 16px; }
+.ny-modal__row .ny-step-qty { font-size: 13px; min-width: 40px; }
 .ny-modal__row-title { font-weight: 700; line-height: 1.25; }
 .ny-modal__row-price { font-size: 12.5px; color: var(--ink-54); }
 .ny-modal__summary {
@@ -476,6 +591,44 @@
   font-size: 15px;
 }
 .ny-modal__summary strong { font-size: 19px; color: var(--green-dark); }
+.ny-modal__prepay {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-54);
+}
+.ny-modal__prepay b { font-size: 14.5px; color: var(--ink); }
+
+.ny-date-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ny-date-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.ny-date-chip:hover { border-color: var(--green); }
+.ny-date-chip.is-on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.ny-date-hint {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-54);
+}
 .ny-copy-btn { margin-top: 8px; min-height: 40px; padding: 0 16px; font-size: 14px; }
 
 /* Адаптив */
@@ -499,20 +652,26 @@
   .ny-hdr-btn { display: none; }
   .ny-hero__box { padding: 18px; border-radius: 22px; }
   .ny-hero__media { max-width: 220px; }
+  .ny-conditions { grid-template-columns: 1fr; gap: 8px; }
   .ny-tabs { gap: 8px; }
   .ny-tab { min-height: 38px; padding: 0 12px; font-size: 13.5px; }
   .ny-grid { gap: 12px; }
   .ny-card__body { padding: 11px 11px 12px; }
   .ny-card__cat { font-size: 10.5px; }
   .ny-card__name { font-size: 14.5px; }
-  .ny-card__meta { font-size: 11.5px; }
-  .ny-card__foot { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 10px; }
-  .ny-card__price { font-size: 16px; }
-  .ny-add, .ny-stepper { width: 100%; justify-content: space-between; }
+  .ny-card__price { font-size: 16.5px; }
+  .ny-card__price span { font-size: 12px; }
+  .ny-card__price-kg { font-size: 12px; }
+  .ny-card__min { font-size: 11px; }
+  .ny-card__actions { grid-template-columns: 1fr; padding-top: 10px; }
+  .ny-add { padding: 0 10px; font-size: 13px; }
+  .ny-quick-kg { min-height: 34px; font-size: 12.5px; }
+  .ny-preset { font-size: 11px; padding: 0 3px; }
+  .ny-card__subsum { font-size: 12px; }
 }
 @media (max-width: 350px) {
   .ny-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ny-card, .ny-tab, .ny-step-btn { transition: none !important; }
+  .ny-card, .ny-tab, .ny-step-btn, .ny-quick-kg, .ny-preset, .ny-date-chip { transition: none !important; }
 }

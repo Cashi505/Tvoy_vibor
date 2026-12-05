@@ -1,29 +1,28 @@
 /* =========================================================
-   «Твой Выбор» — Новогоднее меню, корзина и предзаказ
+   «Твой Выбор» — Новогоднее меню, весовая корзина и предзаказ
    ========================================================= */
 (function () {
   'use strict';
 
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
-  const money = n => '~' + Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
+  const money = n => Number(n || 0).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
+
+  const MIN_WEIGHT_G = 500;
+  const STEP_WEIGHT_G = 100;
+  const MAX_WEIGHT_G = 5000;
+  const MIN_ORDER_LEAD_DAYS = 2;
+  const MAX_DELIVERY_DATE = '2027-01-15';
+  const WEIGHT_PRESETS = [500, 1000, 1500];
 
   const DISHES = [
-    { id: 'shuba', cat: 'salads', catLabel: 'Салаты', name: 'Сельдь под шубой в рулете', weight: 500, kcal: 185, p: 9, f: 13, c: 8, price: 890 },
-    { id: 'granat', cat: 'salads', catLabel: 'Салаты', name: 'Гранатовый рулет', weight: 500, kcal: 195, p: 11, f: 12, c: 11, price: 950 },
-    { id: 'mimoza', cat: 'salads', catLabel: 'Салаты', name: 'Салат «Мимоза»', weight: 500, kcal: 205, p: 12, f: 14, c: 8, price: 850 },
-    { id: 'krab', cat: 'salads', catLabel: 'Салаты', name: 'Крабовый салат', weight: 500, kcal: 145, p: 8, f: 8, c: 10, price: 790 },
-    { id: 'obzhorka', cat: 'salads', catLabel: 'Салаты', name: 'Салат «Обжорка» с курицей', weight: 500, kcal: 210, p: 14, f: 13, c: 9, price: 890 },
-    { id: 'ananas', cat: 'salads', catLabel: 'Салаты', name: 'Салат с курицей и ананасом', weight: 500, kcal: 175, p: 13, f: 9, c: 11, price: 920 },
-    { id: 'yazyk', cat: 'salads', catLabel: 'Салаты', name: 'Салат с языком и огурцом', weight: 500, kcal: 165, p: 14, f: 10, c: 5, price: 1190 },
-    { id: 'holodec', cat: 'cold', catLabel: 'Холодные закуски', name: 'Холодец из курицы', weight: 500, kcal: 120, p: 16, f: 5, c: 2, price: 790 },
-    { id: 'zalivnoe', cat: 'cold', catLabel: 'Холодные закуски', name: 'Заливное из курицы', weight: 500, kcal: 95, p: 14, f: 3, c: 3, price: 820 },
-    { id: 'kurica-kartofel', cat: 'hot', catLabel: 'Горячее', name: 'Курочка с картофелем по-домашнему', weight: 600, kcal: 155, p: 12, f: 6, c: 14, price: 950 },
-    { id: 'rulet-griby', cat: 'hot', catLabel: 'Горячее', name: 'Куриный рулет с грибами и сыром', weight: 500, kcal: 190, p: 19, f: 11, c: 3, price: 1150 },
-    { id: 'govyadina-chernosliv', cat: 'hot', catLabel: 'Горячее', name: 'Говядина с черносливом', weight: 500, kcal: 215, p: 17, f: 12, c: 10, price: 1390 },
-    { id: 'zharkoe', cat: 'hot', catLabel: 'Горячее', name: 'Домашнее жаркое с говядиной', weight: 600, kcal: 170, p: 13, f: 8, c: 11, price: 1250 },
-    { id: 'utka', cat: 'hot', catLabel: 'Горячее', name: 'Утка с яблоками и апельсином', weight: 800, kcal: 245, p: 16, f: 17, c: 7, price: 1890 },
-    { id: 'utinye-okorochka', cat: 'hot', catLabel: 'Горячее', name: 'Утиные окорочка в брусничном соусе', weight: 500, kcal: 230, p: 17, f: 15, c: 6, price: 1450 }
+    { id: 'shuba', cat: 'salads', catLabel: 'Салат', name: 'Сельдь под шубой в рулете', price100: 159, priceKg: 1590 },
+    { id: 'olivie-govyadina', cat: 'salads', catLabel: 'Салат', name: 'Салат «Оливье» с говядиной в рулете', price100: 149, priceKg: 1490 },
+    { id: 'zharkoe', cat: 'hot', catLabel: 'Горячее', name: 'Домашнее жаркое с говядиной', price100: 259, priceKg: 2590 },
+    { id: 'utinye-okorochka', cat: 'hot', catLabel: 'Горячее', name: 'Утиные окорочка в брусничном соусе', price100: 399, priceKg: 3990 },
+    { id: 'rulet-griby', cat: 'hot', catLabel: 'Горячее', name: 'Куриный рулет с грибами и сыром', price100: 229, priceKg: 2290 },
+    { id: 'holodec', cat: 'salads', catLabel: 'Холодная закуска', name: 'Холодец по-домашнему', price100: 129, priceKg: 1290 },
+    { id: 'cezar-krevetka', cat: 'salads', catLabel: 'Салат', name: 'Цезарь с креветкой', price100: 199, priceKg: 1990 }
   ];
 
   const DISH_MAP = Object.fromEntries(DISHES.map(d => [d.id, d]));
@@ -33,7 +32,12 @@
     'Нефтеюганск': 'https://instagram.com/tvoivibor_nefteugansk?utm_medium=copy_link'
   };
 
-  const CART_KEY = 'tv_ny_cart_v1';
+  const MONTHS_RU = [
+    'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+    'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+  ];
+
+  const CART_KEY = 'tv_ny_cart_v2';
   const state = {
     city: 'Сургут',
     cat: 'all',
@@ -45,9 +49,15 @@
       const parsed = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
       const clean = {};
       Object.keys(parsed).forEach(id => {
-        const qty = Number(parsed[id]);
-        if (DISH_MAP[id] && Number.isInteger(qty) && qty > 0) {
-          clean[id] = Math.min(20, qty);
+        const grams = Number(parsed[id]);
+        if (
+          DISH_MAP[id] &&
+          Number.isInteger(grams) &&
+          grams >= MIN_WEIGHT_G &&
+          grams <= MAX_WEIGHT_G &&
+          grams % STEP_WEIGHT_G === 0
+        ) {
+          clean[id] = grams;
         }
       });
       return clean;
@@ -78,27 +88,41 @@
       .replace(/"/g, '&quot;');
   }
 
+  function formatWeight(grams) {
+    if (grams >= 1000) {
+      return `${(grams / 1000).toFixed(1).replace('.0', '').replace('.', ',')} кг`;
+    }
+    return `${grams} г`;
+  }
+
+  function dishSum(dish, grams) {
+    return Math.round((grams / 100) * dish.price100);
+  }
+
   function cartItems() {
     return DISHES
-      .filter(d => (state.cart[d.id] || 0) > 0)
-      .map(d => ({ dish: d, qty: state.cart[d.id] }));
+      .filter(d => (state.cart[d.id] || 0) >= MIN_WEIGHT_G)
+      .map(d => ({ dish: d, grams: state.cart[d.id] }));
   }
 
   function cartTotals() {
-    return cartItems().reduce((acc, item) => {
-      acc.qty += item.qty;
-      acc.weight += item.dish.weight * item.qty;
-      acc.sum += item.dish.price * item.qty;
+    const totals = cartItems().reduce((acc, item) => {
+      acc.positions += 1;
+      acc.weight += item.grams;
+      acc.sum += dishSum(item.dish, item.grams);
       return acc;
-    }, { qty: 0, weight: 0, sum: 0 });
+    }, { positions: 0, weight: 0, sum: 0, prepayment: 0 });
+    totals.prepayment = Math.round(totals.sum * 0.5);
+    return totals;
   }
 
-  function setDishQty(id, nextQty) {
+  function setDishWeight(id, nextGrams) {
     if (!DISH_MAP[id]) return;
-    if (nextQty <= 0) {
+    if (!Number.isFinite(nextGrams) || nextGrams < MIN_WEIGHT_G) {
       delete state.cart[id];
     } else {
-      state.cart[id] = Math.min(20, nextQty);
+      const rounded = Math.round(nextGrams / STEP_WEIGHT_G) * STEP_WEIGHT_G;
+      state.cart[id] = Math.min(MAX_WEIGHT_G, Math.max(MIN_WEIGHT_G, rounded));
     }
     saveCart();
     renderGrid();
@@ -120,12 +144,20 @@
   const cityName = $('#cityName');
   const nyCityBadge = $('#nyCityBadge');
   const nyCartCity = $('#nyCartCity');
+  const nyCartCityWarn = $('#nyCartCityWarn');
+  const nyModalCityWarn = $('#nyModalCityWarn');
   const nyCitySelect = $('#nyCitySelect');
   const ftrInstagram = $('#ftrInstagram');
 
   function toggleCity(open) {
     cityList.hidden = !open;
     cityBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function syncCityWarn(city) {
+    const isUygansk = city === 'Нефтеюганск';
+    if (nyCartCityWarn) nyCartCityWarn.hidden = !isUygansk;
+    if (nyModalCityWarn) nyModalCityWarn.hidden = !isUygansk;
   }
 
   function applyCityLinks(city) {
@@ -150,6 +182,7 @@
     if (nyCartCity) nyCartCity.textContent = city;
     if (nyCitySelect) nyCitySelect.value = city;
     if (ftrInstagram) ftrInstagram.href = INSTAGRAM_BY_CITY[city];
+    syncCityWarn(city);
     $$('[data-city]', cityList).forEach(opt => {
       opt.setAttribute('aria-selected', String(opt.dataset.city === city));
     });
@@ -195,11 +228,8 @@
     });
   }
 
-  const requestedCity = new URLSearchParams(location.search).get('city');
-  selectCity(INSTAGRAM_BY_CITY[requestedCity] ? requestedCity : 'Сургут');
-
   /* =======================================================
-     КАТАЛОГ БЛЮД И КОРЗИНА
+     КАТАЛОГ БЛЮД И ВЕСОВАЯ КОРЗИНА
      ======================================================= */
   const nyGrid = $('#nyGrid');
   const nyTabs = $('#nyTabs');
@@ -210,6 +240,7 @@
   const nyCartCount = $('#nyCartCount');
   const nyCartWeight = $('#nyCartWeight');
   const nyCartSum = $('#nyCartSum');
+  const nyCartPrepay = $('#nyCartPrepay');
   const nyCartOpenModal = $('#nyCartOpenModal');
   const nyHeaderCartBtn = $('#nyHeaderCartBtn');
   const nyHeaderCount = $('#nyHeaderCount');
@@ -218,40 +249,45 @@
   const nyBarSum = $('#nyBarSum');
   const nyMobileBarBtn = $('#nyMobileBarBtn');
 
-  function formatWeight(grams) {
-    if (grams >= 1000) {
-      return `~${(grams / 1000).toFixed(1).replace('.0', '').replace('.', ',')} кг`;
-    }
-    return `~${grams} г`;
-  }
-
   function renderGrid() {
     const items = state.cat === 'all' ? DISHES : DISHES.filter(d => d.cat === state.cat);
     nyGrid.innerHTML = items.map((d, idx) => {
-      const qty = state.cart[d.id] || 0;
+      const grams = state.cart[d.id] || 0;
       const loading = idx < 4 ? 'eager' : 'lazy';
+      const id = escapeHtml(d.id);
+      const itemSum = grams > 0 ? dishSum(d, grams) : 0;
       return `
-        <article class="ny-card${qty > 0 ? ' is-in-cart' : ''}" data-id="${escapeHtml(d.id)}" data-cat="${escapeHtml(d.cat)}">
+        <article class="ny-card${grams > 0 ? ' is-in-cart' : ''}" data-id="${id}" data-cat="${escapeHtml(d.cat)}">
           <div class="ny-card__pic">
-            <img src="/assets/new-year/${escapeHtml(d.id)}.webp" alt="${escapeHtml(d.name)}" width="600" height="600" loading="${loading}">
-            ${qty > 0 ? `<span class="ny-card__badge" aria-label="В корзине: ${qty}">${qty}</span>` : ''}
+            <img src="/assets/new-year/${id}.webp" alt="${escapeHtml(d.name)}" width="600" height="600" loading="${loading}">
+            ${grams > 0 ? `<span class="ny-card__badge" aria-label="В корзине: ${formatWeight(grams)}">${formatWeight(grams)}</span>` : ''}
           </div>
           <div class="ny-card__body">
             <span class="ny-card__cat">${escapeHtml(d.catLabel)}</span>
             <h2 class="ny-card__name">${escapeHtml(d.name)}</h2>
-            <p class="ny-card__meta">~${d.weight} г &middot; ~${d.kcal} ккал/100 г<br>Б ${d.p} / Ж ${d.f} / У ${d.c}</p>
-            <div class="ny-card__foot">
-              <strong class="ny-card__price">${money(d.price)}</strong>
-              ${qty > 0 ? `
-                <div class="ny-stepper" role="group" aria-label="Количество: ${escapeHtml(d.name)}">
-                  <button class="ny-step-btn" type="button" data-dec="${escapeHtml(d.id)}" aria-label="Уменьшить количество">&minus;</button>
-                  <span class="ny-step-qty">${qty}</span>
-                  <button class="ny-step-btn" type="button" data-inc="${escapeHtml(d.id)}" aria-label="Увеличить количество">+</button>
-                </div>
-              ` : `
-                <button class="btn btn--primary ny-add" type="button" data-add="${escapeHtml(d.id)}">Выбрать</button>
-              `}
+            <div class="ny-card__prices">
+              <strong class="ny-card__price">${money(d.price100)}<span> / 100 г</span></strong>
+              <span class="ny-card__price-kg">${money(d.priceKg)} / 1 кг</span>
             </div>
+            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
+            ${grams > 0 ? `
+              <div class="ny-card__ctrl">
+                <div class="ny-stepper" role="group" aria-label="Вес: ${escapeHtml(d.name)}">
+                  <button class="ny-step-btn" type="button" data-step-dec="${id}" aria-label="Уменьшить на 100 г">&minus;</button>
+                  <span class="ny-step-qty">${formatWeight(grams)}</span>
+                  <button class="ny-step-btn" type="button" data-step-inc="${id}" aria-label="Увеличить на 100 г">+</button>
+                </div>
+                <div class="ny-presets" role="group" aria-label="Быстрый выбор веса">
+                  ${WEIGHT_PRESETS.map(g => `<button class="ny-preset${grams === g ? ' is-on' : ''}" type="button" data-set-weight="${id}" data-grams="${g}">${formatWeight(g)}</button>`).join('')}
+                </div>
+                <p class="ny-card__subsum">В заказе: <b>${money(itemSum)}</b></p>
+              </div>
+            ` : `
+              <div class="ny-card__actions">
+                <button class="btn btn--primary ny-add" type="button" data-set-weight="${id}" data-grams="500">Выбрать 500 г</button>
+                <button class="ny-quick-kg" type="button" data-set-weight="${id}" data-grams="1000">1 кг</button>
+              </div>
+            `}
           </div>
         </article>
       `;
@@ -271,14 +307,14 @@
 
     if (nyHeaderCount) {
       nyHeaderCount.hidden = !hasItems;
-      nyHeaderCount.textContent = String(totals.qty);
+      nyHeaderCount.textContent = String(totals.positions);
     }
 
     if (nyMobileBar) {
       nyMobileBar.hidden = !hasItems;
       document.body.classList.toggle('has-ny-bar', hasItems);
-      nyBarCount.textContent = `${totals.qty} ${plural(totals.qty, 'блюдо', 'блюда', 'блюд')}`;
-      nyBarSum.textContent = `${money(totals.sum)} · ${formatWeight(totals.weight)}`;
+      nyBarCount.textContent = `${totals.positions} ${plural(totals.positions, 'блюдо', 'блюда', 'блюд')} · ${formatWeight(totals.weight)}`;
+      nyBarSum.textContent = money(totals.sum);
     }
 
     if (!hasItems) {
@@ -286,26 +322,31 @@
       return;
     }
 
-    nyCartList.innerHTML = items.map(({ dish, qty }) => `
-      <li class="ny-cart__item">
-        <div>
-          <p class="ny-cart__item-name">${escapeHtml(dish.name)}</p>
-          <p class="ny-cart__item-sub">${qty} × ${money(dish.price)} = <b>${money(dish.price * qty)}</b></p>
-        </div>
-        <div class="ny-cart__item-ctrl">
-          <div class="ny-stepper">
-            <button class="ny-step-btn" type="button" data-dec="${escapeHtml(dish.id)}" aria-label="Уменьшить">&minus;</button>
-            <span class="ny-step-qty">${qty}</span>
-            <button class="ny-step-btn" type="button" data-inc="${escapeHtml(dish.id)}" aria-label="Увеличить">+</button>
+    nyCartList.innerHTML = items.map(({ dish, grams }) => {
+      const id = escapeHtml(dish.id);
+      const itemSum = dishSum(dish, grams);
+      return `
+        <li class="ny-cart__item">
+          <div>
+            <p class="ny-cart__item-name">${escapeHtml(dish.name)}</p>
+            <p class="ny-cart__item-sub">${formatWeight(grams)} &times; ${money(dish.price100)}/100 г = <b>${money(itemSum)}</b></p>
           </div>
-          <button class="ny-cart__del" type="button" data-del="${escapeHtml(dish.id)}" aria-label="Удалить ${escapeHtml(dish.name)}">&times;</button>
-        </div>
-      </li>
-    `).join('');
+          <div class="ny-cart__item-ctrl">
+            <div class="ny-stepper">
+              <button class="ny-step-btn" type="button" data-step-dec="${id}" aria-label="Уменьшить на 100 г">&minus;</button>
+              <span class="ny-step-qty">${formatWeight(grams)}</span>
+              <button class="ny-step-btn" type="button" data-step-inc="${id}" aria-label="Увеличить на 100 г">+</button>
+            </div>
+            <button class="ny-cart__del" type="button" data-del="${id}" aria-label="Удалить ${escapeHtml(dish.name)}">&times;</button>
+          </div>
+        </li>
+      `;
+    }).join('');
 
-    nyCartCount.textContent = `${totals.qty} ${plural(totals.qty, 'блюдо', 'блюда', 'блюд')}`;
+    nyCartCount.textContent = `${totals.positions} ${plural(totals.positions, 'блюдо', 'блюда', 'блюд')}`;
     nyCartWeight.textContent = formatWeight(totals.weight);
     nyCartSum.textContent = money(totals.sum);
+    if (nyCartPrepay) nyCartPrepay.textContent = money(totals.prepayment);
   }
 
   nyTabs.addEventListener('click', e => {
@@ -320,33 +361,32 @@
     renderGrid();
   });
 
-  function handleQtyClick(e) {
-    const add = e.target.closest('[data-add]');
-    if (add) {
-      const id = add.dataset.add;
-      setDishQty(id, (state.cart[id] || 0) + 1);
+  function handleWeightClick(e) {
+    const setBtn = e.target.closest('[data-set-weight]');
+    if (setBtn) {
+      setDishWeight(setBtn.dataset.setWeight, Number(setBtn.dataset.grams));
       return;
     }
-    const inc = e.target.closest('[data-inc]');
-    if (inc) {
-      const id = inc.dataset.inc;
-      setDishQty(id, (state.cart[id] || 0) + 1);
+    const incBtn = e.target.closest('[data-step-inc]');
+    if (incBtn) {
+      const id = incBtn.dataset.stepInc;
+      setDishWeight(id, (state.cart[id] || 0) + STEP_WEIGHT_G);
       return;
     }
-    const dec = e.target.closest('[data-dec]');
-    if (dec) {
-      const id = dec.dataset.dec;
-      setDishQty(id, (state.cart[id] || 0) - 1);
+    const decBtn = e.target.closest('[data-step-dec]');
+    if (decBtn) {
+      const id = decBtn.dataset.stepDec;
+      setDishWeight(id, (state.cart[id] || 0) - STEP_WEIGHT_G);
       return;
     }
-    const del = e.target.closest('[data-del]');
-    if (del) {
-      setDishQty(del.dataset.del, 0);
+    const delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      setDishWeight(delBtn.dataset.del, 0);
     }
   }
 
-  nyGrid.addEventListener('click', handleQtyClick);
-  nyCartList.addEventListener('click', handleQtyClick);
+  nyGrid.addEventListener('click', handleWeightClick);
+  nyCartList.addEventListener('click', handleWeightClick);
   nyClearCart.addEventListener('click', () => {
     state.cart = {};
     saveCart();
@@ -355,7 +395,7 @@
   });
 
   /* =======================================================
-     МОДАЛЬНОЕ ОКНО ПРЕДЗАКАЗА И ОТПРАВКА НА /api/order.php
+     МОДАЛЬНОЕ ОКНО ПРЕДЗАКАЗА, ДАТА И ОТПРАВКА НА /api/order.php
      ======================================================= */
   const modal = $('#nyOrderModal');
   const modalCart = $('#nyModalCart');
@@ -371,7 +411,90 @@
   const nyComment = $('#nyComment');
   const nyConsent = $('#nyConsent');
   const nyConsentWrap = $('#nyConsentWrap');
+  const nyDateWrap = $('#nyDateWrap');
+  const nyDateQuick = $('#nyDateQuick');
+  const nyDeliveryDate = $('#nyDeliveryDate');
   let lastFocus = null;
+
+  function getSurgutDateIso(addDays) {
+    const shifted = new Date(Date.now() + 5 * 3600 * 1000 + (addDays || 0) * 86400000);
+    const y = shifted.getUTCFullYear();
+    const m = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(shifted.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function formatRuDate(iso) {
+    const parts = String(iso || '').split('-');
+    if (parts.length !== 3) return String(iso || '');
+    return `${parts[2]}.${parts[1]}.${parts[0]}`;
+  }
+
+  function formatDayMonthRu(iso) {
+    const parts = String(iso || '').split('-');
+    if (parts.length !== 3) return String(iso || '');
+    const day = Number(parts[2]);
+    const month = MONTHS_RU[Number(parts[1]) - 1] || parts[1];
+    return `${day} ${month}`;
+  }
+
+  function syncQuickDateChips() {
+    if (!nyDateQuick || !nyDeliveryDate) return;
+    const val = nyDeliveryDate.value;
+    $$('[data-quick-date]', nyDateQuick).forEach(btn => {
+      btn.classList.toggle('is-on', btn.dataset.quickDate === val);
+    });
+  }
+
+  function initDeliveryDates() {
+    if (!nyDeliveryDate || !nyDateQuick) return;
+    const minIso = getSurgutDateIso(MIN_ORDER_LEAD_DAYS);
+    const maxIso = MAX_DELIVERY_DATE;
+    nyDeliveryDate.min = minIso;
+    nyDeliveryDate.max = maxIso;
+
+    const chips = [];
+    ['2026-12-30', '2026-12-31'].forEach(iso => {
+      if (iso >= minIso && iso <= maxIso) {
+        chips.push({ iso, label: formatDayMonthRu(iso) });
+      }
+    });
+    if (minIso <= maxIso && !chips.some(c => c.iso === minIso)) {
+      chips.push({ iso: minIso, label: `Ближайшая (${formatDayMonthRu(minIso)})` });
+    }
+
+    nyDateQuick.innerHTML = chips.map(c =>
+      `<button class="ny-date-chip" type="button" data-quick-date="${c.iso}">${escapeHtml(c.label)}</button>`
+    ).join('');
+
+    const current = nyDeliveryDate.value;
+    if (!current || current < minIso || current > maxIso) {
+      if ('2026-12-30' >= minIso && '2026-12-30' <= maxIso) {
+        nyDeliveryDate.value = '2026-12-30';
+      } else {
+        nyDeliveryDate.value = minIso <= maxIso ? minIso : maxIso;
+      }
+    }
+    syncQuickDateChips();
+  }
+
+  if (nyDateQuick && nyDeliveryDate) {
+    nyDateQuick.addEventListener('click', e => {
+      const btn = e.target.closest('[data-quick-date]');
+      if (!btn) return;
+      nyDeliveryDate.value = btn.dataset.quickDate;
+      syncQuickDateChips();
+      if (nyDateWrap) nyDateWrap.classList.remove('is-err');
+    });
+    nyDeliveryDate.addEventListener('change', () => {
+      syncQuickDateChips();
+      if (nyDateWrap) nyDateWrap.classList.remove('is-err');
+    });
+  }
+
+  if (nyCitySelect) {
+    nyCitySelect.addEventListener('change', () => syncCityWarn(nyCitySelect.value));
+  }
 
   function renderModalCart() {
     const items = cartItems();
@@ -384,28 +507,36 @@
     submitBtn.disabled = false;
     modalCart.innerHTML = `
       <div class="ny-modal__list">
-        ${items.map(({ dish, qty }) => `
-          <div class="ny-modal__row">
-            <div>
-              <div class="ny-modal__row-title">${escapeHtml(dish.name)}</div>
-              <div class="ny-modal__row-price">${qty} × ${money(dish.price)} = ${money(dish.price * qty)}</div>
+        ${items.map(({ dish, grams }) => {
+          const id = escapeHtml(dish.id);
+          const itemSum = dishSum(dish, grams);
+          return `
+            <div class="ny-modal__row">
+              <div>
+                <div class="ny-modal__row-title">${escapeHtml(dish.name)}</div>
+                <div class="ny-modal__row-price">${formatWeight(grams)} &times; ${money(dish.price100)}/100 г = ${money(itemSum)}</div>
+              </div>
+              <div class="ny-stepper">
+                <button class="ny-step-btn" type="button" data-step-dec="${id}" aria-label="Уменьшить на 100 г">&minus;</button>
+                <span class="ny-step-qty">${formatWeight(grams)}</span>
+                <button class="ny-step-btn" type="button" data-step-inc="${id}" aria-label="Увеличить на 100 г">+</button>
+              </div>
             </div>
-            <div class="ny-stepper">
-              <button class="ny-step-btn" type="button" data-dec="${escapeHtml(dish.id)}" aria-label="Уменьшить">&minus;</button>
-              <span class="ny-step-qty">${qty}</span>
-              <button class="ny-step-btn" type="button" data-inc="${escapeHtml(dish.id)}" aria-label="Увеличить">+</button>
-            </div>
-          </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
       <div class="ny-modal__summary">
-        <span>Итого (${totals.qty} ${plural(totals.qty, 'блюдо', 'блюда', 'блюд')}, ${formatWeight(totals.weight)})</span>
+        <span>Итого (${totals.positions} ${plural(totals.positions, 'блюдо', 'блюда', 'блюд')}, ${formatWeight(totals.weight)})</span>
         <strong>${money(totals.sum)}</strong>
+      </div>
+      <div class="ny-modal__prepay">
+        <span>Предоплата 50% (доплата по факту приготовления)</span>
+        <b>${money(totals.prepayment)}</b>
       </div>
     `;
   }
 
-  modalCart.addEventListener('click', handleQtyClick);
+  modalCart.addEventListener('click', handleWeightClick);
 
   function openModal() {
     if (!cartItems().length) {
@@ -422,6 +553,8 @@
     websiteHp.value = '';
     startedAt.value = String(Date.now());
     nyCitySelect.value = state.city;
+    syncCityWarn(state.city);
+    initDeliveryDates();
     renderModalCart();
     modal.hidden = false;
     document.body.classList.add('is-modal-open');
@@ -478,11 +611,11 @@
     return host === 'vibiraiedu.ru' || host === 'www.vibiraiedu.ru';
   }
 
-  function buildOrderSummaryText(deliveryDate, userComment) {
+  function buildOrderSummaryText(deliveryDateIso, userComment) {
     const items = cartItems();
     const totals = cartTotals();
-    const lines = items.map(({ dish, qty }) => `${dish.name} × ${qty} (${money(dish.price * qty)})`);
-    let text = `Новогоднее меню (${deliveryDate}, итого ${totals.qty} шт., ${money(totals.sum)}): ` + lines.join('; ');
+    const lines = items.map(({ dish, grams }) => `${dish.name} (${formatWeight(grams)}) - ${money(dishSum(dish, grams))}`);
+    let text = `Новогоднее меню (дата ${formatRuDate(deliveryDateIso)}, вес ${formatWeight(totals.weight)}, итого ${money(totals.sum)}, предоплата 50% ${money(totals.prepayment)}): ` + lines.join('; ');
     if (userComment) text += `. Комментарий: ${userComment}`;
     return text;
   }
@@ -581,14 +714,23 @@
 
     const nameVal = nyName.value.trim();
     const phoneVal = nyPhone.value.trim();
+    const dateVal = nyDeliveryDate ? nyDeliveryDate.value.trim() : '';
+    const minIso = getSurgutDateIso(MIN_ORDER_LEAD_DAYS);
+    const dateValid = /^\d{4}-\d{2}-\d{2}$/.test(dateVal) && dateVal >= minIso && dateVal <= MAX_DELIVERY_DATE;
+
     const bad = [];
     if (nameVal.length < 2) bad.push(nyName.closest('.mfield'));
     if (phoneDigits(phoneVal).length !== 11 || phoneDigits(phoneVal)[0] !== '7') bad.push(nyPhone.closest('.mfield'));
+    if (!dateValid) bad.push(nyDateWrap);
     if (!nyConsent.checked) bad.push(nyConsentWrap);
 
     if (bad.length) {
       bad.forEach(el => el && el.classList.add('is-err'));
-      formErr.textContent = 'Проверьте имя, телефон и согласие с политикой.';
+      if (!dateValid && bad.length === 1) {
+        formErr.textContent = `Выберите дату доставки не раньше ${formatRuDate(minIso)} и не позже 15.01.2027.`;
+      } else {
+        formErr.textContent = 'Проверьте имя, телефон, дату доставки (минимум за 2 дня, до 15.01.2027) и согласие с политикой.';
+      }
       formErr.hidden = false;
       const firstInput = $('input', bad[0]);
       if (firstInput) firstInput.focus();
@@ -596,9 +738,7 @@
     }
 
     const contactRadio = $('input[name="contact_method"]:checked', form);
-    const dateRadio = $('input[name="delivery_date"]:checked', form);
-    const deliveryDate = dateRadio ? dateRadio.value : '30 декабря';
-    const summaryText = buildOrderSummaryText(deliveryDate, nyComment.value.trim());
+    const summaryText = buildOrderSummaryText(dateVal, nyComment.value.trim());
 
     const payload = Object.assign({
       type: 'callback',
@@ -645,6 +785,7 @@
         fireProductionTracking(payload);
         showSuccess(data, summaryText);
         form.reset();
+        initDeliveryDates();
         return;
       }
 
@@ -706,6 +847,9 @@
     else window.addEventListener('load', startDeferred, { once: true });
   }
 
+  const requestedCity = new URLSearchParams(location.search).get('city');
+  selectCity(INSTAGRAM_BY_CITY[requestedCity] ? requestedCity : 'Сургут');
+  initDeliveryDates();
   renderGrid();
   renderCart();
 })();
