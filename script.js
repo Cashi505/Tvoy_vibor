@@ -537,12 +537,16 @@
     lastFocusBeforeModal = document.activeElement;
     clearLeadErrors();
     leadForm.hidden = false;
+    leadModalTitle.hidden = false;
+    leadModalSub.hidden = false;
     leadModalState.hidden = true;
     leadModalState.innerHTML = '';
     leadFormSubmit.disabled = false;
     lfWebsite.value = '';
     lfStartedAt.value = String(Date.now());
     lfCity.value = state.city;
+    const dlg = $('.modal__dialog', leadModal);
+    if (dlg) dlg.scrollTop = 0;
 
     const isOrderMode = mode === 'order' || mode === 'trial';
     const isBusinessQuote = mode === 'business_quote';
@@ -657,21 +661,42 @@
 
   function showLeadSuccess(data, payload) {
     leadForm.hidden = true;
+    leadModalSummary.hidden = true;
+    leadModalTitle.hidden = true;
+    leadModalSub.hidden = true;
     leadModalState.hidden = false;
-    const title = (payload.type === 'order' || payload.type === 'trial') ? 'Спасибо за заказ!' : 'Спасибо за запрос!';
+    const isOrder = payload.type === 'order' || payload.type === 'trial';
+    const title = isOrder ? 'Заказ отправлен!' : 'Заявка отправлена!';
+    const bodyText = isOrder
+      ? 'Менеджер уже получил ваш заказ и свяжется с вами в течение 60 минут (ежедневно с 9:00 до 23:00).'
+      : 'Менеджер уже получил вашу заявку и свяжется с вами в рабочее время с 9:00 до 23:00.';
     leadModalState.innerHTML = `
-      <div class="modal__state-box">
+      <div class="modal__state-box modal__state-box--ok" role="status" aria-live="polite">
+        <div class="modal__state-ico" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
         <h3>${escapeHtml(title)}</h3>
-        <p>${escapeHtml(data.message || 'Менеджер свяжется с вами в рабочее время с 9:00 до 23:00.')}</p>
-        ${data.summary ? `<p class="modal__state-meta">${escapeHtml(data.summary)}</p>` : ''}
-        ${data.orderId ? `<p class="modal__state-meta">Номер заявки: ${escapeHtml(data.orderId)}</p>` : ''}
+        <p>${escapeHtml(bodyText)}</p>
+        ${(data.summary || data.orderId) ? `
+          <div class="modal__state-card">
+            ${data.summary ? `<div>${escapeHtml(data.summary)}</div>` : ''}
+            ${data.orderId ? `<div class="modal__state-id">Номер заявки: ${escapeHtml(data.orderId)}</div>` : ''}
+          </div>
+        ` : ''}
       </div>
       <button class="btn btn--primary modal__submit" type="button" data-modal-close>Готово</button>
     `;
+    const dlg = $('.modal__dialog', leadModal);
+    if (dlg) dlg.scrollTop = 0;
+    const doneBtn = $('[data-modal-close]', leadModalState);
+    if (doneBtn) setTimeout(() => doneBtn.focus({ preventScroll: true }), 20);
   }
 
   function showPreviewFallback(payload) {
     leadForm.hidden = true;
+    leadModalSummary.hidden = true;
+    leadModalTitle.hidden = true;
+    leadModalSub.hidden = true;
     leadModalState.hidden = false;
     leadModalState.innerHTML = `
       <div class="modal__state-box modal__state-box--preview">
@@ -687,6 +712,8 @@
       </div>
       <button class="btn btn--ghost modal__submit" type="button" data-modal-close>Закрыть</button>
     `;
+    const dlg = $('.modal__dialog', leadModal);
+    if (dlg) dlg.scrollTop = 0;
   }
 
   if (lfPhone) {

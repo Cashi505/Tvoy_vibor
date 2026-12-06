@@ -394,6 +394,9 @@
      МОДАЛЬНОЕ ОКНО ПРЕДЗАКАЗА, ДАТА И ОТПРАВКА НА /api/order.php
      ======================================================= */
   const modal = $('#nyOrderModal');
+  const modalDialog = modal ? $('.modal__dialog', modal) : null;
+  const modalTitle = $('#nyModalTitle');
+  const modalSub = modal ? $('.modal__sub', modal) : null;
   const modalCart = $('#nyModalCart');
   const form = $('#nyOrderForm');
   const modalState = $('#nyModalState');
@@ -540,6 +543,9 @@
     formErr.textContent = '';
     $$('.is-err', form).forEach(el => el.classList.remove('is-err'));
     form.hidden = false;
+    if (modalTitle) modalTitle.hidden = false;
+    if (modalSub) modalSub.hidden = false;
+    modalCart.hidden = false;
     modalState.hidden = true;
     modalState.innerHTML = '';
     websiteHp.value = '';
@@ -550,6 +556,7 @@
     renderModalCart();
     modal.hidden = false;
     document.body.classList.add('is-modal-open');
+    if (modalDialog) modalDialog.scrollTop = 0;
     setTimeout(() => nyName.focus({ preventScroll: true }), 30);
   }
 
@@ -648,6 +655,9 @@
 
   function showPreviewFallback(summaryText) {
     form.hidden = true;
+    modalCart.hidden = true;
+    if (modalTitle) modalTitle.hidden = true;
+    if (modalSub) modalSub.hidden = true;
     modalState.hidden = false;
     modalState.innerHTML = `
       <div class="modal__state-box modal__state-box--preview">
@@ -672,24 +682,37 @@
         }).catch(() => {});
       });
     }
+    if (modalDialog) modalDialog.scrollTop = 0;
   }
 
   function showSuccess(data, summaryText) {
     form.hidden = true;
+    modalCart.hidden = true;
+    if (modalTitle) modalTitle.hidden = true;
+    if (modalSub) modalSub.hidden = true;
     modalState.hidden = false;
-    modalState.innerHTML = `
-      <div class="modal__state-box">
-        <h3>Предзаказ принят!</h3>
-        <p>${escapeHtml(data.message || 'Менеджер свяжется с вами в рабочее время с 9:00 до 23:00.')}</p>
-        <p class="modal__state-meta">${escapeHtml(summaryText)}</p>
-        ${data.orderId ? `<p class="modal__state-meta">Номер заявки: ${escapeHtml(data.orderId)}</p>` : ''}
-      </div>
-      <button class="btn btn--primary modal__submit" type="button" data-modal-close>Готово</button>
-    `;
     state.cart = {};
     saveCart();
     renderGrid();
     renderCart();
+    modalCart.innerHTML = '';
+    modalState.innerHTML = `
+      <div class="modal__state-box modal__state-box--ok" role="status" aria-live="polite">
+        <div class="modal__state-ico" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Предзаказ отправлен!</h3>
+        <p>Менеджер получил ваш предзаказ и свяжется с вами в рабочее время с 9:00 до 23:00. Корзина очищена.</p>
+        <div class="modal__state-card">
+          <div>${escapeHtml(summaryText)}</div>
+          ${data.orderId ? `<div class="modal__state-id">Номер заявки: ${escapeHtml(data.orderId)}</div>` : ''}
+        </div>
+      </div>
+      <button class="btn btn--primary modal__submit" type="button" data-modal-close>Готово</button>
+    `;
+    if (modalDialog) modalDialog.scrollTop = 0;
+    const doneBtn = $('[data-modal-close]', modalState);
+    if (doneBtn) setTimeout(() => doneBtn.focus({ preventScroll: true }), 20);
   }
 
   form.addEventListener('submit', async e => {
