@@ -636,7 +636,14 @@
       ctParams.set('comment', isOrder ? payload.address : (payload.comment || result.summary || payload.city));
       ctParams.set('subject', payload.type === 'business_quote' ? 'Запрос КП с сайта' : 'Заявка');
       ctParams.set('requestUrl', location.href);
-      if (window.call_value) ctParams.set('sessionId', String(window.call_value));
+      let ctSessionId = window.call_value ? String(window.call_value) : '';
+      if (!ctSessionId && typeof window.ct === 'function') {
+        try {
+          const ctInfo = window.ct('calltracking_params', 'uct7jyrx');
+          if (ctInfo && ctInfo.sessionId) ctSessionId = String(ctInfo.sessionId);
+        } catch (_) {}
+      }
+      if (ctSessionId) ctParams.set('sessionId', ctSessionId);
 
       fetch('https://api.calltouch.ru/calls-service/RestAPI/requests/54497/register/', {
         method: 'POST',
@@ -780,7 +787,8 @@
         days: isOrderMode ? Number(lfDays.value) : 0,
         consent: true,
         website: lfWebsite.value,
-        form_started_at: Number(lfStartedAt.value) || 0
+        form_started_at: Number(lfStartedAt.value) || 0,
+        form_elapsed_ms: Math.max(0, Date.now() - (Number(lfStartedAt.value) || Date.now()))
       }, collectUtm());
 
       const prevBtnText = leadFormSubmitText.textContent;

@@ -321,11 +321,10 @@ if ($honeypot !== '') {
     ));
 }
 
-// Проверка минимального времени заполнения формы (защита от мгновенных ботов)
-$startedAt = isset($input['form_started_at']) ? (int) $input['form_started_at'] : 0;
-if ($startedAt > 0) {
-    $elapsedMs = (int) round(microtime(true) * 1000) - $startedAt;
-    if ($elapsedMs >= 0 && $elapsedMs < 1500) {
+// Проверка минимального времени заполнения формы (защита от мгновенных ботов без зависимости от часов клиента)
+if (isset($input['form_elapsed_ms']) && is_numeric($input['form_elapsed_ms'])) {
+    $elapsedMs = (int) $input['form_elapsed_ms'];
+    if ($elapsedMs >= 0 && $elapsedMs < 1200) {
         tv_json_response(429, array(
             'ok' => false,
             'error' => 'Подождите пару секунд и отправьте форму еще раз.',

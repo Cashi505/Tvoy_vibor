@@ -642,7 +642,14 @@
       ct.set('comment', payload.comment);
       ct.set('subject', 'Предзаказ новогоднего меню');
       ct.set('requestUrl', location.href);
-      if (window.call_value) ct.set('sessionId', String(window.call_value));
+      let ctSessionId = window.call_value ? String(window.call_value) : '';
+      if (!ctSessionId && typeof window.ct === 'function') {
+        try {
+          const ctInfo = window.ct('calltracking_params', 'uct7jyrx');
+          if (ctInfo && ctInfo.sessionId) ctSessionId = String(ctInfo.sessionId);
+        } catch (_) {}
+      }
+      if (ctSessionId) ct.set('sessionId', ctSessionId);
       fetch('https://api.calltouch.ru/calls-service/RestAPI/requests/54497/register/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
@@ -769,7 +776,8 @@
       days: 0,
       consent: true,
       website: websiteHp.value,
-      form_started_at: Number(startedAt.value) || 0
+      form_started_at: Number(startedAt.value) || 0,
+      form_elapsed_ms: Math.max(0, Date.now() - (Number(startedAt.value) || Date.now()))
     }, collectUtm());
 
     const prevText = submitText.textContent;
