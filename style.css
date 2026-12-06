@@ -118,6 +118,9 @@ input,select{font:inherit;color:inherit}
 .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink-18)}
 .btn--ghost:hover{border-color:var(--ink);background:rgba(26,26,26,.04)}
 
+.btn--tint{background:#edf7ed;color:var(--green-dark);border:1.5px solid rgba(49,165,51,.38);font-weight:600}
+.btn--tint:hover{background:#dff2df;border-color:var(--green)}
+
 .btn--white{background:var(--white);color:var(--ink)}
 .btn--white:hover{background:#F0F0F0}
 
@@ -327,9 +330,10 @@ input,select{font:inherit;color:inherit}
 
 .hero__lead{margin-top:clamp(16px,2.3vw,33px);max-width:538px;font-size:var(--fs-lead)}
 
-.hero__cta{display:flex;flex-wrap:wrap;gap:clamp(12px,1.8vw,26px);margin-top:clamp(14px,2.22vw,32px)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:clamp(12px,1.4vw,18px);margin-top:clamp(14px,2.22vw,32px)}
 .hero__cta .btn{min-width:0}
-.hero__cta .btn--primary{min-width:289px}
+.hero__cta .btn--primary{min-width:260px}
+.hero__cta .btn--tint{min-width:220px}
 .hero__cta .btn--ghost{min-width:255px}
 
 .hero__stats{
@@ -1083,7 +1087,7 @@ input,select{font:inherit;color:inherit}
   /* .hero__col — display:contents, поэтому блоки лежат прямо в гриде
      и ужимаются по содержимому: центрируем каждый явно, как в макете */
   .hero__marks{margin-inline:auto}
-  .hero__cta{flex-direction:column;align-items:center;gap:20px;margin-top:38px;margin-inline:auto}
+  .hero__cta{flex-direction:column;align-items:center;gap:14px;margin-top:34px;margin-inline:auto}
   .hero__cta .btn{width:var(--m-btn);min-width:0}
 
   /* коллаж во всю ширину, скруглён слева — как в макете */

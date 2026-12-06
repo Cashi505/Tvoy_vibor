@@ -142,10 +142,8 @@
   const cityBtn = $('.city__btn', cityBox);
   const cityList = $('.city__list', cityBox);
   const cityName = $('#cityName');
-  const nyCityBadge = $('#nyCityBadge');
-  const nyCartCity = $('#nyCartCity');
+  const nyCityNotice = $('#nyCityNotice');
   const nyCartCityWarn = $('#nyCartCityWarn');
-  const nyModalCityWarn = $('#nyModalCityWarn');
   const nyCitySelect = $('#nyCitySelect');
   const ftrInstagram = $('#ftrInstagram');
 
@@ -156,8 +154,8 @@
 
   function syncCityWarn(city) {
     const isUygansk = city === 'Нефтеюганск';
+    if (nyCityNotice) nyCityNotice.hidden = !isUygansk;
     if (nyCartCityWarn) nyCartCityWarn.hidden = !isUygansk;
-    if (nyModalCityWarn) nyModalCityWarn.hidden = !isUygansk;
   }
 
   function applyCityLinks(city) {
@@ -178,9 +176,7 @@
     if (!INSTAGRAM_BY_CITY[city]) return;
     state.city = city;
     cityName.textContent = city;
-    if (nyCityBadge) nyCityBadge.textContent = city;
-    if (nyCartCity) nyCartCity.textContent = city;
-    if (nyCitySelect) nyCitySelect.value = city;
+    if (nyCitySelect) nyCitySelect.value = 'Сургут';
     if (ftrInstagram) ftrInstagram.href = INSTAGRAM_BY_CITY[city];
     syncCityWarn(city);
     $$('[data-city]', cityList).forEach(opt => {
@@ -257,7 +253,7 @@
       const id = escapeHtml(d.id);
       const itemSum = grams > 0 ? dishSum(d, grams) : 0;
       return `
-        <article class="ny-card${grams > 0 ? ' is-in-cart' : ''}" data-id="${id}" data-cat="${escapeHtml(d.cat)}">
+        <article class="ny-card${grams > 0 ? ' is-in-cart' : ''}" id="dish-${id}" data-id="${id}" data-cat="${escapeHtml(d.cat)}">
           <div class="ny-card__pic">
             <img src="/assets/new-year/${id}.webp" alt="${escapeHtml(d.name)}" width="600" height="600" loading="${loading}">
             ${grams > 0 ? `<span class="ny-card__badge" aria-label="В корзине: ${formatWeight(grams)}">${formatWeight(grams)}</span>` : ''}
@@ -492,10 +488,6 @@
     });
   }
 
-  if (nyCitySelect) {
-    nyCitySelect.addEventListener('change', () => syncCityWarn(nyCitySelect.value));
-  }
-
   function renderModalCart() {
     const items = cartItems();
     const totals = cartTotals();
@@ -552,7 +544,7 @@
     modalState.innerHTML = '';
     websiteHp.value = '';
     startedAt.value = String(Date.now());
-    nyCitySelect.value = state.city;
+    if (nyCitySelect) nyCitySelect.value = 'Сургут';
     syncCityWarn(state.city);
     initDeliveryDates();
     renderModalCart();
@@ -743,7 +735,7 @@
     const payload = Object.assign({
       type: 'callback',
       request_type: '',
-      city: nyCitySelect.value,
+      city: 'Сургут',
       name: nameVal,
       phone: formatPhoneMask(phoneVal),
       contact_method: contactRadio ? contactRadio.value : 'Звонок',
