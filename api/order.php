@@ -17,8 +17,8 @@
  */
 
 error_reporting(E_ERROR);
+header_remove('X-Powered-By');
 header('Content-Type: application/json; charset=UTF-8');
-header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
 function tv_json_response($statusCode, $payload)

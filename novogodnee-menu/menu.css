@@ -23,7 +23,7 @@ body { overflow-x: clip; }
   padding: 0 7px;
   border-radius: 999px;
   background: var(--white);
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   font-size: 13px;
   font-weight: 800;
   line-height: 1;
@@ -37,7 +37,7 @@ body { overflow-x: clip; }
   min-height: 36px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -62,7 +62,7 @@ body { overflow-x: clip; }
   border: 1px solid var(--line);
   font-size: 13px;
   font-weight: 700;
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
 }
 .ny-hero__title {
   margin-top: 14px;
@@ -265,7 +265,7 @@ body { overflow-x: clip; }
 .ny-card__cat {
   font-size: 12px;
   font-weight: 700;
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   text-transform: uppercase;
   letter-spacing: .03em;
 }
@@ -299,7 +299,7 @@ body { overflow-x: clip; }
   font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
 }
 .ny-card__min {
   margin-top: 5px;
@@ -328,7 +328,7 @@ body { overflow-x: clip; }
   border-radius: var(--r-pill);
   border: 1px solid rgba(49, 165, 51, .42);
   background: #edf7ed;
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -373,7 +373,7 @@ body { overflow-x: clip; }
   color: var(--ink-54);
 }
 .ny-card__subsum b {
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   font-weight: 800;
   white-space: nowrap;
 }
@@ -399,7 +399,7 @@ body { overflow-x: clip; }
   flex: none;
   border-radius: 50%;
   background: var(--white);
-  color: var(--green-dark);
+  color: var(--green-text, #1f7a21);
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
@@ -448,7 +448,7 @@ body { overflow-x: clip; }
   font-size: 13.5px;
   color: var(--ink-54);
 }
-.ny-cart__city b { color: var(--green-dark); }
+.ny-cart__city b { color: var(--green-text, #1f7a21); }
 
 .ny-city-warn {
   margin-top: 10px;
@@ -547,12 +547,12 @@ body { overflow-x: clip; }
   color: var(--ink);
   font-weight: 700;
 }
-.ny-cart__row--sum b { font-size: 21px; font-weight: 800; color: var(--green-dark); }
+.ny-cart__row--sum b { font-size: 21px; font-weight: 800; color: var(--green-text, #1f7a21); }
 .ny-cart__row--prepay {
   font-size: 14px;
   color: var(--ink);
 }
-.ny-cart__row--prepay b { color: var(--green-dark); font-weight: 800; }
+.ny-cart__row--prepay b { color: var(--green-text, #1f7a21); font-weight: 800; }
 .ny-cart__note {
   margin-top: 6px;
   font-size: 12px;
@@ -638,7 +638,7 @@ body { overflow-x: clip; }
   align-items: baseline;
   font-size: 15px;
 }
-.ny-modal__summary strong { font-size: 19px; color: var(--green-dark); white-space: nowrap; flex: none; }
+.ny-modal__summary strong { font-size: 19px; color: var(--green-text, #1f7a21); white-space: nowrap; flex: none; }
 .ny-modal__prepay {
   display: flex;
   justify-content: space-between;
@@ -648,6 +648,94 @@ body { overflow-x: clip; }
   color: var(--ink-54);
 }
 .ny-modal__prepay b { font-size: 14.5px; color: var(--ink); white-space: nowrap; flex: none; }
+.ny-modal__disclaimer {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--ink-54);
+}
+.ny-receipt {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+}
+.ny-receipt__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(49, 165, 51, .2);
+}
+.ny-receipt__head strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ny-receipt__head span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-text, #1f7a21);
+}
+.ny-receipt__list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ny-receipt__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.ny-receipt__item { color: var(--ink); min-width: 0; }
+.ny-receipt__price {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  flex: none;
+}
+.ny-receipt__totals {
+  display: grid;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(49, 165, 51, .2);
+}
+.ny-receipt__tot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.ny-receipt__tot-row strong {
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex: none;
+}
+.ny-receipt__prepay { color: var(--green-text, #1f7a21); }
+.ny-receipt__comment {
+  padding-top: 6px;
+  border-top: 1px dashed rgba(26, 26, 26, .14);
+  font-size: 12.5px;
+  color: var(--ink-54);
+  line-height: 1.35;
+}
+.ny-receipt__disclaimer {
+  padding-top: 6px;
+  border-top: 1px dashed rgba(26, 26, 26, .14);
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--ink-54);
+}
+.modal__state-box--preview .modal__state-meta { white-space: pre-line; }
 
 .ny-date-quick {
   display: flex;

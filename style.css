@@ -7,8 +7,9 @@
   /* цвет */
   --green:        #31A533;
   --green-dark:   #2A8F2C;
+  --green-text:   #1f7a21;
   --ink:          #1A1A1A;
-  --ink-54:       rgba(26,26,26,.54);
+  --ink-54:       rgba(26,26,26,.65);
   --ink-18:       rgba(26,26,26,.18);
   --page:         #FAFAFA;
   --white:        #FFFFFF;
@@ -118,7 +119,7 @@ input,select{font:inherit;color:inherit}
 .btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink-18)}
 .btn--ghost:hover{border-color:var(--ink);background:rgba(26,26,26,.04)}
 
-.btn--tint{background:#edf7ed;color:var(--green-dark);border:1.5px solid rgba(49,165,51,.38);font-weight:600}
+.btn--tint{background:#edf7ed;color:var(--green-text);border:1.5px solid rgba(49,165,51,.38);font-weight:600}
 .btn--tint:hover{background:#dff2df;border-color:var(--green)}
 
 .btn--white{background:var(--white);color:var(--ink)}
@@ -155,7 +156,7 @@ input,select{font:inherit;color:inherit}
   transition:color .2s var(--ease);
 }
 .hdr__nav a:hover,.hdr__nav a.is-active{color:var(--green)}
-.hdr__nav a.hdr__ny{color:var(--green-dark);font-weight:700}
+.hdr__nav a.hdr__ny{color:var(--green-text);font-weight:700}
 .hdr__nav a.hdr__ny:hover,.hdr__nav a.hdr__ny.is-active{color:var(--green)}
 @media (min-width:1025px) and (max-width:1360px){
   :root{--pad:clamp(20px,2.2vw,32px)}
@@ -277,18 +278,31 @@ input,select{font:inherit;color:inherit}
 .promos__dots{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:0;
 }
 .promos__dot{
   position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  padding:0;
+  border-radius:999px;
+  background:transparent;
+  transition:width .3s var(--ease);
+}
+.promos__dot::before{
+  content:"";
+  display:block;
   width:8px;
   height:8px;
   border-radius:999px;
   background:#D2D5D3;
   transition:width .3s var(--ease), background-color .25s var(--ease);
 }
-.promos__dot::after{content:"";position:absolute;inset:-14px -6px}
-.promos__dot.is-active{width:26px;background:var(--green)}
+.promos__dot.is-active{width:34px}
+.promos__dot.is-active::before{width:26px;background:var(--green)}
 @media (max-width:1180px){
   .promos{--promo-w:min(940px,calc(100vw - 112px));--promo-gap:16px;--promo-r:20px}
 }
@@ -384,7 +398,7 @@ input,select{font:inherit;color:inherit}
 }
 .hero__badge img{grid-row:span 2;width:24px;height:24px;align-self:center}
 .hero__badge b{font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em}
-.hero__badge span{font-size:var(--fs-sm);opacity:.9}
+.hero__badge span{font-size:var(--fs-sm);opacity:1}
 
 /* =========================================================
    ЦЕЛИ
@@ -445,13 +459,13 @@ input,select{font:inherit;color:inherit}
   border:1px solid rgba(255,255,255,.14);
   border-radius:var(--r-card);
   background:rgba(255,255,255,.02);
-  --wp-l:0%;--wp-t:-7.25%;--wp-w:100.3%;
+  --wp-l:0%;--wp-t:-7.25%;--wp-w:100.3%;--wp-ar:293/242;
 }
-.why__card:nth-child(2){--wp-l:5.5%;--wp-t:-7.25%;--wp-w:90.1%}
-.why__card:nth-child(3){--wp-l:8.2%;--wp-t:-13.7%;--wp-w:88.4%}
-.why__card:nth-child(4){--wp-l:0.3%;--wp-t:0%;   --wp-w:100%}
+.why__card:nth-child(2){--wp-l:5.5%;--wp-t:-7.25%;--wp-w:90.1%;--wp-ar:263/257}
+.why__card:nth-child(3){--wp-l:8.2%;--wp-t:-13.7%;--wp-w:88.4%;--wp-ar:258/288}
+.why__card:nth-child(4){--wp-l:0.3%;--wp-t:0%;   --wp-w:100%;--wp-ar:292/214}
 .why__pic{position:absolute;inset:0;pointer-events:none}
-.why__pic img{position:absolute;left:var(--wp-l);top:var(--wp-t);width:var(--wp-w);max-width:none;height:auto}
+.why__pic img{position:absolute;left:var(--wp-l);top:var(--wp-t);width:var(--wp-w);max-width:none;height:auto;aspect-ratio:var(--wp-ar)}
 .why__card h3{font-size:var(--fs-h3);font-weight:800;line-height:1;letter-spacing:-.02em}
 .why__cta,.keep__cta{display:none}
 .why__card p{margin-top:clamp(8px,0.972vw,14px);font-size:var(--fs-body);color:rgba(255,255,255,.72)}
@@ -605,7 +619,7 @@ input,select{font:inherit;color:inherit}
 .keep__grid h3{font-size:var(--fs-h3);font-weight:800;line-height:1;letter-spacing:-.02em}
 .keep__grid p{margin-top:clamp(8px,0.972vw,14px);font-size:var(--fs-body);color:rgba(255,255,255,.82)}
 /* девушка выходит за верх полосы — высоту секции не задаёт */
-.keep__pic{position:absolute;bottom:0;right:var(--bleed);width:min(682px,47vw);max-width:none}
+.keep__pic{position:absolute;bottom:0;right:var(--bleed);width:min(682px,47vw);max-width:none;aspect-ratio:682/973}
 
 /* =========================================================
    ШАГИ + СВЕЖЕСТЬ + СЕРТИФИКАТ
@@ -645,7 +659,7 @@ input,select{font:inherit;color:inherit}
 .steps__list p{margin-top:10px;font-size:var(--fs-body);color:var(--ink-54)}
 .steps__cta{position:relative;z-index:1;align-self:flex-start;margin-top:clamp(18px,2.1vw,31px);width:289px}
 /* блюдо прижато к правому-нижнему углу карточки, как в макете */
-.steps__pic{position:absolute;right:0;bottom:0;width:92.1%;max-width:none;height:auto}
+.steps__pic{position:absolute;right:0;bottom:0;width:92.1%;max-width:none;height:auto;aspect-ratio:559/352}
 
 /* теги «Еда всегда свежая» — абсолютные позиции и наклоны из макета */
 .fresh__tags{position:absolute;inset:0;pointer-events:none}
@@ -670,7 +684,7 @@ input,select{font:inherit;color:inherit}
 /* конверт выходит за правый-нижний угол карточки */
 .gift__pic{
   position:absolute;left:52.2%;top:63.4%;
-  width:95.7%;max-width:none;height:auto;
+  width:95.7%;max-width:none;height:auto;aspect-ratio:581/501;
   pointer-events:none;
 }
 
@@ -734,7 +748,7 @@ input,select{font:inherit;color:inherit}
 .calc__num{font-size:var(--fs-h1);font-weight:800;line-height:1;letter-spacing:-.04em}
 .calc__cap{margin-top:clamp(8px,0.486vw,7px);font-size:var(--fs-lead);color:rgba(255,255,255,.8)}
 .calc__cta{margin-top:clamp(8px,0.972vw,14px);width:max-content}
-.calc__pic{position:absolute;right:0;bottom:0;width:89%;max-width:none}
+.calc__pic{position:absolute;right:0;bottom:0;width:89%;max-width:none;aspect-ratio:340/318}
 
 /* =========================================================
    ОТЗЫВЫ
@@ -758,7 +772,7 @@ input,select{font:inherit;color:inherit}
 .carousel--rev .carousel__nav{position:static;background:#fff}
 .carousel--rev .carousel__nav:hover{background:#eef6ed}
 .carousel--rev .carousel__nav img{height:26px}
-.carousel--rev .rev__slide img{width:clamp(140px,19vw,282px);height:auto}
+.carousel--rev .rev__slide img{width:clamp(140px,19vw,282px);height:auto;aspect-ratio:282/537}
 .carousel--rev .rev__slide--side img{width:clamp(90px,12.55vw,181px)}
 
 /* =========================================================
@@ -910,7 +924,7 @@ input,select{font:inherit;color:inherit}
 .call-btn--light .call-btn__ico{width:28px;height:28px}
 .call-btn--light .call-btn__ico img{width:15px;height:15px}
 .call-btn--light .call-btn__num{font-size:14px;font-weight:700}
-.order__pic{position:absolute;right:calc(-1 * var(--bleed) - clamp(36px,5.49vw,79px));top:calc(-1 * clamp(49px,11.3vw,163px));width:min(825px,57.3vw);max-width:none;pointer-events:none}
+.order__pic{position:absolute;right:calc(-1 * var(--bleed) - clamp(36px,5.49vw,79px));top:calc(-1 * clamp(49px,11.3vw,163px));width:min(825px,57.3vw);max-width:none;aspect-ratio:1/1;pointer-events:none}
 
 /* =========================================================
    ФУТЕР
@@ -922,7 +936,7 @@ input,select{font:inherit;color:inherit}
   gap:clamp(16px,2.3vw,32px);
   align-items:start;
 }
-.ftr__logo{width:186px;height:auto}
+.ftr__logo{width:186px;height:89px;aspect-ratio:186/89}
 .ftr__desc{margin-top:clamp(26px,3.96vw,57px);font-size:14px;color:rgba(255,255,255,.72)}
 .ftr__cap{font-size:var(--fs-lead);font-weight:500}
 .ftr__addr{margin-top:16px;font-size:var(--fs-body);color:rgba(255,255,255,.82)}
@@ -1163,13 +1177,13 @@ input,select{font:inherit;color:inherit}
     gap:0;width:var(--m-card);margin:76px auto 0;
   }
   .why__card{
-    --wp-t:-47px;--wp-l:8.2%;--wp-w:84.9%;
+    --wp-t:-47px;--wp-l:8.2%;--wp-w:84.9%;--wp-ar:496/408;
     min-height:296px;padding:178px 20px 24px;
     text-align:center;
   }
-  .why__card:nth-child(2){--wp-t:-35px;--wp-l:5.1%;--wp-w:90.1%;min-height:357px;padding-top:244px;margin-top:57px}
-  .why__card:nth-child(3){--wp-t:-67px;--wp-l:13.4%;--wp-w:74.0%;min-height:328px;padding-top:190px;margin-top:94px}
-  .why__card:nth-child(4){--wp-t:-31px;--wp-l:9.6%;--wp-w:81.5%;min-height:290px;padding-top:154px;margin-top:58px}
+  .why__card:nth-child(2){--wp-t:-35px;--wp-l:5.1%;--wp-w:90.1%;--wp-ar:526/514;min-height:357px;padding-top:244px;margin-top:57px}
+  .why__card:nth-child(3){--wp-t:-67px;--wp-l:13.4%;--wp-w:74.0%;--wp-ar:432/484;min-height:328px;padding-top:190px;margin-top:94px}
+  .why__card:nth-child(4){--wp-t:-31px;--wp-l:9.6%;--wp-w:81.5%;--wp-ar:476/348;min-height:290px;padding-top:154px;margin-top:58px}
   /* в макете текст тёмных карточек переносится по ширине ~205px */
   .why__card p{max-width:205px;margin-inline:auto}
   .why__pic img{left:var(--wp-l);top:var(--wp-t);width:var(--wp-w)}
@@ -1238,7 +1252,7 @@ input,select{font:inherit;color:inherit}
   .keep__grid li:nth-child(2){order:3}
   .keep__grid li:nth-child(3){order:2}
   .keep__cta{display:flex;width:var(--m-btn);margin:38px auto 0}
-  .keep__pic{display:block;position:static;width:min(100%,420px);max-width:100%;margin:16px auto 0;padding-left:6px}
+  .keep__pic{display:block;position:static;width:min(100%,420px);max-width:100%;aspect-ratio:784/1118;margin:16px auto 0;padding-left:6px}
 
   /* ---------- ШАГИ / СВЕЖЕСТЬ / СЕРТИФИКАТ ---------- */
   .split{padding-top:15px}
@@ -1252,7 +1266,7 @@ input,select{font:inherit;color:inherit}
   .steps__title,.fresh__title,.gift__title{max-width:none}
   /* в макете шаги отстоят друг от друга на 125px по верхам строк */
   .steps__list{margin-top:34px;gap:57px}
-  .steps__pic{position:static;width:118.7%;max-width:none;margin:41px 0 -41px -11.1%}
+  .steps__pic{position:static;width:118.7%;max-width:none;aspect-ratio:812/510;margin:41px 0 -41px -11.1%}
   /* теги в мобильном фрейме лежат «лесенкой» с наклоном, как на десктопе:
      правило position:static из @media 1024 их раскладку ломало */
   .fresh{min-height:344px;padding-inline:0}
@@ -1273,7 +1287,7 @@ input,select{font:inherit;color:inherit}
   /* inline-flex не центрируется через margin:auto */
   .gift__cta{display:flex}
   .gift{min-height:610px;overflow:visible}
-  .gift__pic{position:absolute;left:4.4%;top:65.4%;width:128.8%;max-width:none;margin:0}
+  .gift__pic{position:absolute;left:4.4%;top:65.4%;width:128.8%;max-width:none;aspect-ratio:1003/764;margin:0}
 
   /* ---------- КАЛЬКУЛЯТОР ---------- */
   .calc{padding:146px 0 87px}
@@ -1283,7 +1297,7 @@ input,select{font:inherit;color:inherit}
   .field input,.field select{text-align:center;padding-inline:22px}
   .field select{padding-inline:44px;background-position:right 16px center}
   .calc__res{border-radius:0;padding:38px 28px 0;text-align:center;align-items:center}
-  .calc__pic{position:static;width:calc(87.5% + 28px);max-width:none;margin:24px -28px 0 auto}
+  .calc__pic{position:static;width:calc(87.5% + 28px);max-width:none;aspect-ratio:604/428;margin:24px -28px 0 auto}
 
   /* ---------- ОТЗЫВЫ ---------- */
   .rev{padding-block:46px 0;border-radius:0;max-width:none}
@@ -1469,7 +1483,7 @@ input,select{font:inherit;color:inherit}
   line-height:1.35;
 }
 .cookie[hidden]{display:none}
-.cookie a{color:var(--green-dark);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.cookie a{color:var(--green-text);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 .cookie__btn{flex:none;min-height:40px;padding:0 18px;font-size:13px}
 
 @media (max-width:600px){
@@ -1563,7 +1577,7 @@ body.is-modal-open{overflow:hidden}
   margin-top:6px;
   font-size:20px;
   font-weight:800;
-  color:var(--green-dark);
+  color:var(--green-text);
 }
 .modal__summary .modal__summary-note{
   display:block;
@@ -1673,7 +1687,7 @@ body.is-modal-open{overflow:hidden}
   cursor:pointer;
 }
 .mcheck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--green)}
-.mcheck a{color:var(--green-dark);text-decoration:underline;text-underline-offset:.2em}
+.mcheck a{color:var(--green-text);text-decoration:underline;text-underline-offset:.2em}
 .mcheck.is-err{color:var(--red)}
 .modal__err{
   padding:10px 14px;
@@ -1734,7 +1748,7 @@ body.is-modal-open{overflow:hidden}
   margin-top:6px;
   font-size:12.5px;
   font-weight:700;
-  color:var(--green-dark);
+  color:var(--green-text);
 }
 .modal__state-box--preview{
   background:#fff8eb;

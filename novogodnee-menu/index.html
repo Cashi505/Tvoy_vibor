@@ -444,7 +444,7 @@
           <div class="ny-cart__row"><span>Общий вес</span><b id="nyCartWeight">0 г</b></div>
           <div class="ny-cart__row ny-cart__row--sum"><span>Итого</span><b id="nyCartSum">0&nbsp;₽</b></div>
           <div class="ny-cart__row ny-cart__row--prepay"><span>Предоплата 50%</span><b id="nyCartPrepay">0&nbsp;₽</b></div>
-          <p class="ny-cart__note">Доплата 50% по факту приготовления. Бесплатная отмена за 4 дня, позже предоплата не возвращается.</p>
+          <p class="ny-cart__note">Итоговая сумма рассчитывается по факту приготовления и веса блюд. Доплата 50% по факту приготовления. Бесплатная отмена за 4 дня, позже предоплата не возвращается.</p>
         </div>
 
         <button class="btn btn--primary ny-cart__submit" id="nyCartOpenModal" type="button" disabled>
@@ -549,9 +549,9 @@
         </fieldset>
 
         <div class="mfield" id="nyDateWrap">
-          <span class="mfield__lab">Желаемая дата доставки *</span>
+          <label class="mfield__lab" for="nyDeliveryDate">Желаемая дата доставки *</label>
           <div class="ny-date-quick" id="nyDateQuick" role="group" aria-label="Быстрый выбор даты доставки"></div>
-          <input type="date" name="delivery_date" id="nyDeliveryDate" required>
+          <input type="date" name="delivery_date" id="nyDeliveryDate" aria-label="Желаемая дата доставки" required>
           <span class="ny-date-hint">Принимаем предзаказы минимум за 2 дня, на любую дату до 15 января включительно.</span>
         </div>
 

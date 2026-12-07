@@ -528,6 +528,7 @@
         <span>Предоплата 50% (доплата по факту приготовления)</span>
         <b>${money(totals.prepayment)}</b>
       </div>
+      <p class="ny-modal__disclaimer">Итоговая сумма рассчитывается по факту приготовления и веса блюд.</p>
     `;
   }
 
@@ -613,10 +614,15 @@
   function buildOrderSummaryText(deliveryDateIso, userComment) {
     const items = cartItems();
     const totals = cartTotals();
-    const lines = items.map(({ dish, grams }) => `${dish.name} (${formatWeight(grams)}) - ${money(dishSum(dish, grams))}`);
-    let text = `Новогоднее меню (дата ${formatRuDate(deliveryDateIso)}, вес ${formatWeight(totals.weight)}, итого ${money(totals.sum)}, предоплата 50% ${money(totals.prepayment)}): ` + lines.join('; ');
-    if (userComment) text += `. Комментарий: ${userComment}`;
-    return text;
+    const lines = [
+      `Новогоднее меню, дата: ${formatRuDate(deliveryDateIso)}`,
+      ...items.map(({ dish, grams }, idx) => `${idx + 1}. ${dish.name} (${formatWeight(grams)}) - ${money(dishSum(dish, grams))}`),
+      `Итого (${formatWeight(totals.weight)}): ${money(totals.sum)}`,
+      `Предоплата 50%: ${money(totals.prepayment)}`
+    ];
+    if (userComment) lines.push(`Комментарий: ${userComment}`);
+    lines.push('Итоговая сумма рассчитывается по факту приготовления и веса блюд.');
+    return lines.join('\n');
   }
 
   function collectUtm() {
@@ -692,7 +698,7 @@
     if (modalDialog) modalDialog.scrollTop = 0;
   }
 
-  function showSuccess(data, summaryText) {
+  function showSuccess(data, summaryText, orderSnapshot) {
     form.hidden = true;
     modalCart.hidden = true;
     if (modalTitle) modalTitle.hidden = true;
@@ -703,6 +709,42 @@
     renderGrid();
     renderCart();
     modalCart.innerHTML = '';
+
+    const receiptHtml = orderSnapshot ? `
+      <div class="modal__state-card ny-receipt">
+        <div class="ny-receipt__head">
+          <strong>Новогоднее меню</strong>
+          <span>Дата: ${escapeHtml(orderSnapshot.deliveryDate)}</span>
+        </div>
+        <ol class="ny-receipt__list">
+          ${orderSnapshot.items.map((item, idx) => `
+            <li class="ny-receipt__row">
+              <span class="ny-receipt__item">${idx + 1}. ${escapeHtml(item.name)} (${escapeHtml(item.weight)})</span>
+              <b class="ny-receipt__price">${escapeHtml(item.sum)}</b>
+            </li>
+          `).join('')}
+        </ol>
+        <div class="ny-receipt__totals">
+          <div class="ny-receipt__tot-row">
+            <span>Итого (${escapeHtml(orderSnapshot.totalWeight)})</span>
+            <strong>${escapeHtml(orderSnapshot.totalSum)}</strong>
+          </div>
+          <div class="ny-receipt__tot-row">
+            <span>Предоплата 50%</span>
+            <strong class="ny-receipt__prepay">${escapeHtml(orderSnapshot.prepayment)}</strong>
+          </div>
+        </div>
+        ${orderSnapshot.userComment ? `<p class="ny-receipt__comment">Комментарий: ${escapeHtml(orderSnapshot.userComment)}</p>` : ''}
+        ${data.orderId ? `<div class="modal__state-id">Номер заявки: ${escapeHtml(data.orderId)}</div>` : ''}
+        <p class="ny-receipt__disclaimer">Итоговая сумма рассчитывается по факту приготовления и веса блюд.</p>
+      </div>
+    ` : `
+      <div class="modal__state-card">
+        <div style="white-space:pre-line">${escapeHtml(summaryText)}</div>
+        ${data.orderId ? `<div class="modal__state-id">Номер заявки: ${escapeHtml(data.orderId)}</div>` : ''}
+      </div>
+    `;
+
     modalState.innerHTML = `
       <div class="modal__state-box modal__state-box--ok" role="status" aria-live="polite">
         <div class="modal__state-ico" aria-hidden="true">
@@ -710,10 +752,7 @@
         </div>
         <h3>Предзаказ отправлен!</h3>
         <p>Менеджер получил ваш предзаказ и свяжется с вами в рабочее время с 9:00 до 23:00. Корзина очищена.</p>
-        <div class="modal__state-card">
-          <div>${escapeHtml(summaryText)}</div>
-          ${data.orderId ? `<div class="modal__state-id">Номер заявки: ${escapeHtml(data.orderId)}</div>` : ''}
-        </div>
+        ${receiptHtml}
       </div>
       <button class="btn btn--primary modal__submit" type="button" data-modal-close>Готово</button>
     `;
@@ -760,6 +799,20 @@
     }
 
     const contactRadio = $('input[name="contact_method"]:checked', form);
+    const itemsNow = cartItems();
+    const totalsNow = cartTotals();
+    const orderSnapshot = {
+      deliveryDate: formatRuDate(dateVal),
+      items: itemsNow.map(({ dish, grams }) => ({
+        name: dish.name,
+        weight: formatWeight(grams),
+        sum: money(dishSum(dish, grams))
+      })),
+      totalWeight: formatWeight(totalsNow.weight),
+      totalSum: money(totalsNow.sum),
+      prepayment: money(totalsNow.prepayment),
+      userComment: nyComment.value.trim()
+    };
     const summaryText = buildOrderSummaryText(dateVal, nyComment.value.trim());
 
     const payload = Object.assign({
@@ -806,7 +859,7 @@
 
       if (resp.ok && data && data.ok) {
         fireProductionTracking(payload);
-        showSuccess(data, summaryText);
+        showSuccess(data, summaryText, orderSnapshot);
         form.reset();
         initDeliveryDates();
         return;
