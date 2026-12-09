@@ -833,6 +833,11 @@
       form_elapsed_ms: Math.max(0, Date.now() - (Number(startedAt.value) || Date.now()))
     }, collectUtm());
 
+    if (!isProductionHost()) {
+      showPreviewFallback(summaryText);
+      return;
+    }
+
     const prevText = submitText.textContent;
     submitBtn.disabled = true;
     submitText.textContent = 'Отправляем...';
@@ -848,11 +853,6 @@
         signal: controller.signal
       });
       clearTimeout(timerId);
-
-      if ((resp.status === 404 || resp.status === 405) && !isProductionHost()) {
-        showPreviewFallback(summaryText);
-        return;
-      }
 
       let data = null;
       try { data = await resp.json(); } catch (_) {}

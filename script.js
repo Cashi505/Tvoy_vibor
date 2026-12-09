@@ -791,6 +791,11 @@
         form_elapsed_ms: Math.max(0, Date.now() - (Number(lfStartedAt.value) || Date.now()))
       }, collectUtm());
 
+      if (!isProductionHost()) {
+        showPreviewFallback(payload);
+        return;
+      }
+
       const prevBtnText = leadFormSubmitText.textContent;
       leadFormSubmit.disabled = true;
       leadFormSubmitText.textContent = 'Отправляем...';
@@ -806,11 +811,6 @@
           signal: controller.signal
         });
         clearTimeout(timerId);
-
-        if ((resp.status === 404 || resp.status === 405) && !isProductionHost()) {
-          showPreviewFallback(payload);
-          return;
-        }
 
         let data = null;
         try { data = await resp.json(); } catch (_) {}
