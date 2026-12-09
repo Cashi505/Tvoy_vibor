@@ -24,6 +24,7 @@
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design-preview.css">
 <link rel="preload" as="image" href="assets/banners/ny-table-pc.webp" media="(min-width:641px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/banners/ny-table-mob.webp" media="(max-width:640px)" fetchpriority="high">
 <script type="application/ld+json">
@@ -236,8 +237,66 @@
 
 <main>
 
+<!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+<section class="home-intro" id="hero">
+  <div class="home-intro__layout container">
+    <div class="home-intro__copy">
+      <h1 class="home-intro__title">Готовое питание<br>под вашу цель</h1>
+      <p class="home-intro__lead">Подберём рацион для похудения, баланса или набора массы. Доставляем готовые блюда 3–4 раза в неделю, вам остаётся только разогреть.</p>
+      <div class="home-intro__actions">
+        <a class="btn btn--primary" href="#menu">Подобрать рацион</a>
+        <a class="btn btn--ghost" href="#calculator">Рассчитать калории</a>
+      </div>
+      <a class="home-intro__example" href="#day">Посмотреть пример рациона</a>
+    </div>
+
+    <section class="day-picker" id="day" aria-labelledby="dayHeading">
+      <div class="day-picker__head">
+        <h2 id="dayHeading">Пример рациона на день</h2>
+        <p>Возможны замены блюд</p>
+      </div>
+      <div class="day-picker__scene" aria-hidden="true">
+        <picture class="day-picker__dish day-picker__dish--breakfast">
+          <source media="(max-width: 900px)" srcset="assets/img/m-hero-oatmeal.webp" width="378" height="472">
+          <img src="assets/img/hero-oatmeal.webp" alt="" width="682" height="852" decoding="async">
+        </picture>
+        <picture class="day-picker__dish day-picker__dish--lunch">
+          <source media="(max-width: 900px)" srcset="assets/img/m-hero-chicken.webp" width="410" height="514">
+          <img src="assets/img/hero-chicken.webp" alt="" width="742" height="926" decoding="async" fetchpriority="high">
+        </picture>
+        <picture class="day-picker__dish day-picker__dish--dinner">
+          <source media="(max-width: 900px)" srcset="assets/img/m-hero-tuna.webp" width="410" height="512">
+          <img src="assets/img/hero-tuna.webp" alt="" width="740" height="924" decoding="async">
+        </picture>
+      </div>
+      <fieldset class="day-picker__buttons">
+        <legend class="day-picker__sr">Выберите приём пищи</legend>
+        <input class="day-picker__sr" id="day-breakfast" name="day-meal" type="radio">
+        <label for="day-breakfast">Завтрак<span class="day-picker__sr">, овсянка с ягодами</span></label>
+        <input class="day-picker__sr" id="day-lunch" name="day-meal" type="radio" checked>
+        <label for="day-lunch">Обед<span class="day-picker__sr">, курица с овощами</span></label>
+        <input class="day-picker__sr" id="day-dinner" name="day-meal" type="radio">
+        <label for="day-dinner">Ужин<span class="day-picker__sr">, салат с тунцом</span></label>
+      </fieldset>
+      <p class="day-picker__caption">
+        <span class="day-picker__caption--breakfast">Овсянка с ягодами</span>
+        <span class="day-picker__caption--lunch">Курица с овощами</span>
+        <span class="day-picker__caption--dinner">Салат с тунцом</span>
+      </p>
+    </section>
+
+    <ul class="home-intro__facts">
+      <li><span>Пробные 2 дня</span><b>от <span id="heroTrialPrice">2 125₽</span></b></li>
+      <li><span>На каждый день</span><b>До 5 блюд</b></li>
+      <li><span>Вариантов меню</span><b>Более 200</b></li>
+      <li><span>Доставка до двери</span><b>Бесплатно</b></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ================= АКЦИИ И БАННЕРЫ ================= -->
-<section class="promos" id="promos" aria-roledescription="carousel" aria-label="Актуальные акции и предложения">
+<section class="promos" id="promos" aria-roledescription="carousel" aria-labelledby="promoHeading">
+  <div class="container"><h2 class="promos__heading" id="promoHeading">Акции и предложения</h2></div>
   <div class="promos__viewport" id="promosViewport">
     <div class="promos__track" id="promosTrack">
       <div class="promos__slide is-active" data-banner-id="ny-table" data-expires="2027-01-14T00:00:00+05:00" role="group" aria-roledescription="slide" aria-label="1 из 6: Новогодний стол">
@@ -298,73 +357,6 @@
     <button class="promos__arrow promos__arrow--next" id="promosNext" type="button" aria-label="Следующий баннер">
       <svg width="10" height="18" viewBox="0 0 19 41" fill="none" aria-hidden="true"><path d="M1.5 39.5L16.8491 21.273C17.2252 20.8263 17.2252 20.1737 16.8491 19.727L1.5 1.5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
     </button>
-  </div>
-</section>
-
-<!-- ================= HERO ================= -->
-<section class="hero" id="hero">
-  <div class="hero__in container">
-    <div class="hero__col">
-      <p class="hero__since">Работаем для вас с 2017 года</p>
-      <h1 class="hero__title">Готовое питание<br>под <em>вашу цель</em></h1>
-
-      <p class="hero__marks">
-        <span>Без готовки</span>
-        <i class="dot" aria-hidden="true"></i>
-        <span>Без подсчета калорий</span>
-      </p>
-
-      <p class="hero__lead">Подберём рацион для похудения, баланса или набора массы. Доставляем готовые блюда 3–4 раза в неделю — вам остаётся только разогреть.</p>
-
-      <div class="hero__cta">
-        <a class="btn btn--primary hero__cta-calc" href="#calculator">
-          Рассчитать калории
-          <img src="assets/icons/arrow-white.svg" alt="" width="24" height="24" aria-hidden="true">
-        </a>
-        <a class="btn btn--tint" href="#menu">
-          <span class="only-desk">Подобрать программу</span><span class="only-mob">Подобрать рацион</span>
-        </a>
-        <a class="btn btn--ghost" href="#day">Посмотреть пример рациона</a>
-      </div>
-
-      <ul class="hero__stats">
-        <li class="stat">
-          <span class="stat__top">от</span>
-          <b class="stat__num" id="heroTrialPrice">2 125₽</b>
-          <span class="stat__cap">за пробные 2 дня</span>
-        </li>
-        <li class="stat">
-          <img class="stat__ic" src="assets/icons/ic-dish.svg" alt="" width="24" height="24" aria-hidden="true">
-          <b class="stat__num">до 5 блюд</b>
-          <span class="stat__cap">на каждый день</span>
-        </li>
-        <li class="stat">
-          <img class="stat__ic" src="assets/icons/ic-calendar.svg" alt="" width="24" height="24" aria-hidden="true">
-          <b class="stat__num">200+</b>
-          <span class="stat__cap">вариантов меню</span>
-        </li>
-        <li class="stat">
-          <img class="stat__ic" src="assets/icons/ic-delivery.svg" alt="" width="24" height="24" aria-hidden="true">
-          <b class="stat__num">до двери</b>
-          <span class="stat__cap">бесплатная доставка</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="hero__art" id="day">
-      <div class="hero__panel">
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-tuna.webp" width="410" height="512"><img class="hero__ph hero__ph--tuna"    src="assets/img/hero-tuna.webp"    alt="" loading="eager" width="370" height="462"></picture>
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-oatmeal.webp" width="378" height="472"><img class="hero__ph hero__ph--oat"     src="assets/img/hero-oatmeal.webp" alt="" loading="eager" width="341" height="426"></picture>
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-chicken.webp" width="410" height="514"><img class="hero__ph hero__ph--chicken" src="assets/img/hero-chicken.webp" alt="" loading="eager" width="371" height="463"></picture>
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-pasta.webp" width="410" height="514"><img class="hero__ph hero__ph--pasta"   src="assets/img/hero-pasta.webp"   alt="" loading="eager" width="371" height="464"></picture>
-        <picture><source media="(max-width:900px)" srcset="assets/img/m-hero-lasagna.webp" width="342" height="428"><img class="hero__ph hero__ph--lasagna" src="assets/img/hero-lasagna.webp" alt="" loading="eager" width="309" height="386"></picture>
-        <p class="hero__badge">
-          <img src="assets/icons/ic-star-badge.svg" alt="" width="24" height="24">
-          <b>СОСТАВЛЕНО ДИЕТОЛОГАМИ</b>
-          <span>Пример рациона на день<br>Возможны замены блюд</span>
-        </p>
-      </div>
-    </div>
   </div>
 </section>
 
