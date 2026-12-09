@@ -18,11 +18,11 @@
   const DISHES = [
     { id: 'shuba', cat: 'salads', catLabel: 'Салат', name: 'Сельдь под шубой в рулете', price100: 159, priceKg: 1590 },
     { id: 'olivie-govyadina', cat: 'salads', catLabel: 'Салат', name: 'Салат «Оливье» с говядиной в рулете', price100: 149, priceKg: 1490 },
+    { id: 'cezar-krevetka', cat: 'salads', catLabel: 'Салат', name: 'Цезарь с креветкой', price100: 199, priceKg: 1990 },
+    { id: 'holodec', cat: 'salads', catLabel: 'Холодная закуска', name: 'Холодец по-домашнему', price100: 129, priceKg: 1290 },
     { id: 'zharkoe', cat: 'hot', catLabel: 'Горячее', name: 'Домашнее жаркое с говядиной', price100: 259, priceKg: 2590 },
     { id: 'utinye-okorochka', cat: 'hot', catLabel: 'Горячее', name: 'Утиные окорочка в брусничном соусе', price100: 399, priceKg: 3990 },
-    { id: 'rulet-griby', cat: 'hot', catLabel: 'Горячее', name: 'Куриный рулет с грибами и сыром', price100: 229, priceKg: 2290 },
-    { id: 'holodec', cat: 'salads', catLabel: 'Холодная закуска', name: 'Холодец по-домашнему', price100: 129, priceKg: 1290 },
-    { id: 'cezar-krevetka', cat: 'salads', catLabel: 'Салат', name: 'Цезарь с креветкой', price100: 199, priceKg: 1990 }
+    { id: 'rulet-griby', cat: 'hot', catLabel: 'Горячее', name: 'Куриный рулет с грибами и сыром', price100: 229, priceKg: 2290 }
   ];
 
   const DISH_MAP = Object.fromEntries(DISHES.map(d => [d.id, d]));

@@ -107,6 +107,48 @@
         },
         {
           "@type": "Offer",
+          "name": "Цезарь с креветкой",
+          "description": "Салат. Заказ от 500 г, шаг 100 г. Цена 199 ₽ за 100 г (1 990 ₽ за 1 кг). Доставка по Сургуту.",
+          "url": "https://vibiraiedu.ru/novogodnee-menu/#dish-cezar-krevetka",
+          "priceCurrency": "RUB",
+          "price": 199,
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 199,
+            "priceCurrency": "RUB",
+            "unitText": "100 г"
+          },
+          "availability": "https://schema.org/PreOrder",
+          "eligibleRegion": { "@type": "City", "name": "Сургут" },
+          "itemOffered": {
+            "@type": "MenuItem",
+            "name": "Цезарь с креветкой",
+            "image": "https://vibiraiedu.ru/assets/new-year/cezar-krevetka.webp"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Холодец по-домашнему",
+          "description": "Холодная закуска. Заказ от 500 г, шаг 100 г. Цена 129 ₽ за 100 г (1 290 ₽ за 1 кг). Доставка по Сургуту.",
+          "url": "https://vibiraiedu.ru/novogodnee-menu/#dish-holodec",
+          "priceCurrency": "RUB",
+          "price": 129,
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 129,
+            "priceCurrency": "RUB",
+            "unitText": "100 г"
+          },
+          "availability": "https://schema.org/PreOrder",
+          "eligibleRegion": { "@type": "City", "name": "Сургут" },
+          "itemOffered": {
+            "@type": "MenuItem",
+            "name": "Холодец по-домашнему",
+            "image": "https://vibiraiedu.ru/assets/new-year/holodec.webp"
+          }
+        },
+        {
+          "@type": "Offer",
           "name": "Домашнее жаркое с говядиной",
           "description": "Горячее. Заказ от 500 г, шаг 100 г. Цена 259 ₽ за 100 г (2 590 ₽ за 1 кг). Доставка по Сургуту.",
           "url": "https://vibiraiedu.ru/novogodnee-menu/#dish-zharkoe",
@@ -166,48 +208,6 @@
             "@type": "MenuItem",
             "name": "Куриный рулет с грибами и сыром",
             "image": "https://vibiraiedu.ru/assets/new-year/rulet-griby.webp"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Холодец по-домашнему",
-          "description": "Холодная закуска. Заказ от 500 г, шаг 100 г. Цена 129 ₽ за 100 г (1 290 ₽ за 1 кг). Доставка по Сургуту.",
-          "url": "https://vibiraiedu.ru/novogodnee-menu/#dish-holodec",
-          "priceCurrency": "RUB",
-          "price": 129,
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 129,
-            "priceCurrency": "RUB",
-            "unitText": "100 г"
-          },
-          "availability": "https://schema.org/PreOrder",
-          "eligibleRegion": { "@type": "City", "name": "Сургут" },
-          "itemOffered": {
-            "@type": "MenuItem",
-            "name": "Холодец по-домашнему",
-            "image": "https://vibiraiedu.ru/assets/new-year/holodec.webp"
-          }
-        },
-        {
-          "@type": "Offer",
-          "name": "Цезарь с креветкой",
-          "description": "Салат. Заказ от 500 г, шаг 100 г. Цена 199 ₽ за 100 г (1 990 ₽ за 1 кг). Доставка по Сургуту.",
-          "url": "https://vibiraiedu.ru/novogodnee-menu/#dish-cezar-krevetka",
-          "priceCurrency": "RUB",
-          "price": 199,
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": 199,
-            "priceCurrency": "RUB",
-            "unitText": "100 г"
-          },
-          "availability": "https://schema.org/PreOrder",
-          "eligibleRegion": { "@type": "City", "name": "Сургут" },
-          "itemOffered": {
-            "@type": "MenuItem",
-            "name": "Цезарь с креветкой",
-            "image": "https://vibiraiedu.ru/assets/new-year/cezar-krevetka.webp"
           }
         }
       ]
@@ -342,8 +342,40 @@
             </div>
           </div>
         </article>
+        <article class="ny-card" id="dish-cezar-krevetka" data-id="cezar-krevetka" data-cat="salads">
+          <div class="ny-card__pic"><img src="/assets/new-year/cezar-krevetka.webp" alt="Цезарь с креветкой" width="600" height="600" loading="eager"></div>
+          <div class="ny-card__body">
+            <span class="ny-card__cat">Салат</span>
+            <h2 class="ny-card__name">Цезарь с креветкой</h2>
+            <div class="ny-card__prices">
+              <strong class="ny-card__price">199&nbsp;₽<span> / 100 г</span></strong>
+              <span class="ny-card__price-kg">1&nbsp;990&nbsp;₽ / 1 кг</span>
+            </div>
+            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
+            <div class="ny-card__actions">
+              <button class="btn btn--primary ny-add" type="button" data-set-weight="cezar-krevetka" data-grams="500">Выбрать 500 г</button>
+              <button class="ny-quick-kg" type="button" data-set-weight="cezar-krevetka" data-grams="1000">1 кг</button>
+            </div>
+          </div>
+        </article>
+        <article class="ny-card" id="dish-holodec" data-id="holodec" data-cat="salads">
+          <div class="ny-card__pic"><img src="/assets/new-year/holodec.webp" alt="Холодец по-домашнему" width="600" height="600" loading="eager"></div>
+          <div class="ny-card__body">
+            <span class="ny-card__cat">Холодная закуска</span>
+            <h2 class="ny-card__name">Холодец по-домашнему</h2>
+            <div class="ny-card__prices">
+              <strong class="ny-card__price">129&nbsp;₽<span> / 100 г</span></strong>
+              <span class="ny-card__price-kg">1&nbsp;290&nbsp;₽ / 1 кг</span>
+            </div>
+            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
+            <div class="ny-card__actions">
+              <button class="btn btn--primary ny-add" type="button" data-set-weight="holodec" data-grams="500">Выбрать 500 г</button>
+              <button class="ny-quick-kg" type="button" data-set-weight="holodec" data-grams="1000">1 кг</button>
+            </div>
+          </div>
+        </article>
         <article class="ny-card" id="dish-zharkoe" data-id="zharkoe" data-cat="hot">
-          <div class="ny-card__pic"><img src="/assets/new-year/zharkoe.webp" alt="Домашнее жаркое с говядиной" width="600" height="600" loading="eager"></div>
+          <div class="ny-card__pic"><img src="/assets/new-year/zharkoe.webp" alt="Домашнее жаркое с говядиной" width="600" height="600" loading="lazy"></div>
           <div class="ny-card__body">
             <span class="ny-card__cat">Горячее</span>
             <h2 class="ny-card__name">Домашнее жаркое с говядиной</h2>
@@ -359,7 +391,7 @@
           </div>
         </article>
         <article class="ny-card" id="dish-utinye-okorochka" data-id="utinye-okorochka" data-cat="hot">
-          <div class="ny-card__pic"><img src="/assets/new-year/utinye-okorochka.webp" alt="Утиные окорочка в брусничном соусе" width="600" height="600" loading="eager"></div>
+          <div class="ny-card__pic"><img src="/assets/new-year/utinye-okorochka.webp" alt="Утиные окорочка в брусничном соусе" width="600" height="600" loading="lazy"></div>
           <div class="ny-card__body">
             <span class="ny-card__cat">Горячее</span>
             <h2 class="ny-card__name">Утиные окорочка в брусничном соусе</h2>
@@ -387,38 +419,6 @@
             <div class="ny-card__actions">
               <button class="btn btn--primary ny-add" type="button" data-set-weight="rulet-griby" data-grams="500">Выбрать 500 г</button>
               <button class="ny-quick-kg" type="button" data-set-weight="rulet-griby" data-grams="1000">1 кг</button>
-            </div>
-          </div>
-        </article>
-        <article class="ny-card" id="dish-holodec" data-id="holodec" data-cat="salads">
-          <div class="ny-card__pic"><img src="/assets/new-year/holodec.webp" alt="Холодец по-домашнему" width="600" height="600" loading="lazy"></div>
-          <div class="ny-card__body">
-            <span class="ny-card__cat">Холодная закуска</span>
-            <h2 class="ny-card__name">Холодец по-домашнему</h2>
-            <div class="ny-card__prices">
-              <strong class="ny-card__price">129&nbsp;₽<span> / 100 г</span></strong>
-              <span class="ny-card__price-kg">1&nbsp;290&nbsp;₽ / 1 кг</span>
-            </div>
-            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
-            <div class="ny-card__actions">
-              <button class="btn btn--primary ny-add" type="button" data-set-weight="holodec" data-grams="500">Выбрать 500 г</button>
-              <button class="ny-quick-kg" type="button" data-set-weight="holodec" data-grams="1000">1 кг</button>
-            </div>
-          </div>
-        </article>
-        <article class="ny-card" id="dish-cezar-krevetka" data-id="cezar-krevetka" data-cat="salads">
-          <div class="ny-card__pic"><img src="/assets/new-year/cezar-krevetka.webp" alt="Цезарь с креветкой" width="600" height="600" loading="lazy"></div>
-          <div class="ny-card__body">
-            <span class="ny-card__cat">Салат</span>
-            <h2 class="ny-card__name">Цезарь с креветкой</h2>
-            <div class="ny-card__prices">
-              <strong class="ny-card__price">199&nbsp;₽<span> / 100 г</span></strong>
-              <span class="ny-card__price-kg">1&nbsp;990&nbsp;₽ / 1 кг</span>
-            </div>
-            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
-            <div class="ny-card__actions">
-              <button class="btn btn--primary ny-add" type="button" data-set-weight="cezar-krevetka" data-grams="500">Выбрать 500 г</button>
-              <button class="ny-quick-kg" type="button" data-set-weight="cezar-krevetka" data-grams="1000">1 кг</button>
             </div>
           </div>
         </article>
