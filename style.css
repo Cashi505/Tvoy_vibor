@@ -1762,3 +1762,55 @@ body.is-modal-open{overflow:hidden}
   .modal{padding:12px}
   .modal__dialog{padding:24px 18px 22px;border-radius:24px}
 }
+
+
+/* Предпросмотр: блюда сходятся в коллаж при прокрутке к первому экрану. */
+@supports (animation-timeline: --tv-ration) and (animation-range: cover 5% cover 42%) and (view-timeline-name: --tv-ration) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hidden makes body the nearest scroller for the view timeline. */
+    body:where(:has(.hero__panel)) { overflow-x: clip; }
+
+    .hero__panel {
+      view-timeline-name: --tv-ration;
+    }
+
+    .hero__panel .hero__ph {
+      animation: tv-ration-assemble auto cubic-bezier(.35,.08,.28,1) both;
+      animation-timeline: --tv-ration;
+      animation-range: cover var(--tray-start) cover var(--tray-end);
+      pointer-events: none;
+    }
+
+    .hero__ph--tuna {
+      --tray-x: -19%; --tray-y: 12%; --tray-turn: -11deg;
+      --tray-start: 0%; --tray-end: 37%;
+    }
+    .hero__ph--oat {
+      --tray-x: 21%; --tray-y: -15%; --tray-turn: 12deg;
+      --tray-start: 3%; --tray-end: 40%;
+    }
+    .hero__ph--chicken {
+      --tray-x: -15%; --tray-y: 22%; --tray-turn: -9deg;
+      --tray-start: 6%; --tray-end: 43%;
+    }
+    .hero__ph--pasta {
+      --tray-x: 23%; --tray-y: 16%; --tray-turn: 10deg;
+      --tray-start: 8%; --tray-end: 44%;
+    }
+    .hero__ph--lasagna {
+      --tray-x: 18%; --tray-y: 27%; --tray-turn: 13deg;
+      --tray-start: 13%; --tray-end: 47%;
+    }
+
+    @keyframes tv-ration-assemble {
+      from {
+        transform: translate(var(--tray-x), var(--tray-y)) rotate(var(--tray-turn)) scale(.9);
+        opacity: .8;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  }
+}
