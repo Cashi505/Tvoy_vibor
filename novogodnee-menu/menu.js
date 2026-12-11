@@ -8,12 +8,13 @@
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
   const money = n => Number(n || 0).toLocaleString('ru-RU').replace(/\s+/g, '\u00a0') + '\u00a0₽';
 
-  const MIN_WEIGHT_G = 500;
+  const MIN_WEIGHT_G = 800;
+  const MIN_HOT_WEIGHT_G = 1200;
   const STEP_WEIGHT_G = 100;
   const MAX_WEIGHT_G = 5000;
   const MIN_ORDER_LEAD_DAYS = 2;
   const MAX_DELIVERY_DATE = '2027-01-15';
-  const WEIGHT_PRESETS = [500, 1000, 1500];
+  const minWeight = dish => dish.cat === 'hot' ? MIN_HOT_WEIGHT_G : MIN_WEIGHT_G;
 
   const DISHES = [
     { id: 'shuba', cat: 'salads', catLabel: 'Салат', name: 'Сельдь под шубой в рулете', price100: 159, priceKg: 1590 },
@@ -53,7 +54,7 @@
         if (
           DISH_MAP[id] &&
           Number.isInteger(grams) &&
-          grams >= MIN_WEIGHT_G &&
+          grams >= minWeight(DISH_MAP[id]) &&
           grams <= MAX_WEIGHT_G &&
           grams % STEP_WEIGHT_G === 0
         ) {
@@ -101,7 +102,7 @@
 
   function cartItems() {
     return DISHES
-      .filter(d => (state.cart[d.id] || 0) >= MIN_WEIGHT_G)
+      .filter(d => (state.cart[d.id] || 0) >= minWeight(d))
       .map(d => ({ dish: d, grams: state.cart[d.id] }));
   }
 
@@ -118,11 +119,12 @@
 
   function setDishWeight(id, nextGrams) {
     if (!DISH_MAP[id]) return;
-    if (!Number.isFinite(nextGrams) || nextGrams < MIN_WEIGHT_G) {
+    const minimum = minWeight(DISH_MAP[id]);
+    if (!Number.isFinite(nextGrams) || nextGrams < minimum) {
       delete state.cart[id];
     } else {
       const rounded = Math.round(nextGrams / STEP_WEIGHT_G) * STEP_WEIGHT_G;
-      state.cart[id] = Math.min(MAX_WEIGHT_G, Math.max(MIN_WEIGHT_G, rounded));
+      state.cart[id] = Math.min(MAX_WEIGHT_G, Math.max(minimum, rounded));
     }
     saveCart();
     renderGrid();
@@ -252,6 +254,9 @@
       const loading = idx < 4 ? 'eager' : 'lazy';
       const id = escapeHtml(d.id);
       const itemSum = grams > 0 ? dishSum(d, grams) : 0;
+      const minimum = minWeight(d);
+      const quickWeight = d.cat === 'hot' ? 1500 : 1000;
+      const presets = d.cat === 'hot' ? [minimum, quickWeight, 2000] : [minimum, quickWeight, 1500];
       return `
         <article class="ny-card${grams > 0 ? ' is-in-cart' : ''}" id="dish-${id}" data-id="${id}" data-cat="${escapeHtml(d.cat)}">
           <div class="ny-card__pic">
@@ -265,7 +270,7 @@
               <strong class="ny-card__price">${money(d.price100)}<span> / 100 г</span></strong>
               <span class="ny-card__price-kg">${money(d.priceKg)} / 1 кг</span>
             </div>
-            <p class="ny-card__min">Заказ от 500 г, шаг 100 г</p>
+            <p class="ny-card__min">Заказ от ${formatWeight(minimum)}, шаг 100 г</p>
             ${grams > 0 ? `
               <div class="ny-card__ctrl">
                 <div class="ny-stepper" role="group" aria-label="Вес: ${escapeHtml(d.name)}">
@@ -274,14 +279,14 @@
                   <button class="ny-step-btn" type="button" data-step-inc="${id}" aria-label="Увеличить на 100 г">+</button>
                 </div>
                 <div class="ny-presets" role="group" aria-label="Быстрый выбор веса">
-                  ${WEIGHT_PRESETS.map(g => `<button class="ny-preset${grams === g ? ' is-on' : ''}" type="button" data-set-weight="${id}" data-grams="${g}">${formatWeight(g)}</button>`).join('')}
+                  ${presets.map(g => `<button class="ny-preset${grams === g ? ' is-on' : ''}" type="button" data-set-weight="${id}" data-grams="${g}">${formatWeight(g)}</button>`).join('')}
                 </div>
                 <p class="ny-card__subsum">В заказе: <b>${money(itemSum)}</b></p>
               </div>
             ` : `
               <div class="ny-card__actions">
-                <button class="btn btn--primary ny-add" type="button" data-set-weight="${id}" data-grams="500">Выбрать 500 г</button>
-                <button class="ny-quick-kg" type="button" data-set-weight="${id}" data-grams="1000">1 кг</button>
+                <button class="btn btn--primary ny-add" type="button" data-set-weight="${id}" data-grams="${minimum}">Выбрать ${formatWeight(minimum)}</button>
+                <button class="ny-quick-kg" type="button" data-set-weight="${id}" data-grams="${quickWeight}">${formatWeight(quickWeight)}</button>
               </div>
             `}
           </div>
