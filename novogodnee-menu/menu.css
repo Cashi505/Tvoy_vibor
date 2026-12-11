@@ -108,6 +108,7 @@ body { overflow-x: clip; }
   line-height: 1.4;
   color: #2a312a;
 }
+.ny-cond--wide { grid-column: 1 / -1; }
 
 .ny-hero__media {
   width: 100%;
