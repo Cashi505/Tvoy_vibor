@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    «Твой Выбор» — Новогоднее меню, весовая корзина и предзаказ
    ========================================================= */
 (function () {
@@ -260,7 +260,7 @@
       return `
         <article class="ny-card${grams > 0 ? ' is-in-cart' : ''}" id="dish-${id}" data-id="${id}" data-cat="${escapeHtml(d.cat)}">
           <div class="ny-card__pic">
-            <img src="/assets/new-year/${id}.webp?v=20261212" alt="${escapeHtml(d.name)}" width="600" height="600" loading="${loading}">
+            <img src="/assets/new-year/${id}.webp?v=20261212b" alt="${escapeHtml(d.name)}" width="600" height="600" loading="${loading}">
             ${grams > 0 ? `<span class="ny-card__badge" aria-label="В корзине: ${formatWeight(grams)}">${formatWeight(grams)}</span>` : ''}
           </div>
           <div class="ny-card__body">
