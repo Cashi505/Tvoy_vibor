@@ -1184,6 +1184,9 @@
       } else if (action === 'trial') {
         e.preventDefault();
         selectTariffDaysAndScroll(2);
+      } else if (action === 'promo_30_10') {
+        e.preventDefault();
+        selectTariffDaysAndScroll(30);
       } else if (action === 'permanent_gift') {
         e.preventDefault();
         selectTariffDaysAndScroll(14);
