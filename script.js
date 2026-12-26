@@ -938,6 +938,13 @@
   }
 
   function initPromoCarousel() {
+    const nySchedule = $('#nySchedule');
+    if (nySchedule && nySchedule.dataset.expires) {
+      const nyTs = Date.parse(nySchedule.dataset.expires);
+      const nowCheck = Date.now();
+      if (Number.isFinite(nyTs) && nyTs <= nowCheck) nySchedule.remove();
+    }
+
     const section = $('#promos');
     const viewport = $('#promosViewport');
     const track = $('#promosTrack');
