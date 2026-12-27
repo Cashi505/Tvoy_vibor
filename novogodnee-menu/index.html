@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/img/logo.webp">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/novogodnee-menu/menu.css">
+<link rel="stylesheet" href="/novogodnee-menu/menu.css?v=20261227">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -211,6 +211,18 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://vibiraiedu.ru/novogodnee-menu/#video",
+      "name": "Новогоднее меню «Твой Выбор» - видеообзор блюд в Сургуте",
+      "description": "Живая дегустация и подача праздничных блюд новогоднего меню «Твой Выбор» в Сургуте. Предзаказ минимум за 2 дня до 15 января.",
+      "thumbnailUrl": [
+        "https://vibiraiedu.ru/assets/new-year/ny-menu-video-poster.webp"
+      ],
+      "contentUrl": "https://vibiraiedu.ru/assets/new-year/ny-menu-video.mp4",
+      "uploadDate": "2026-12-27",
+      "duration": "PT1M46S"
     }
   ]
 }
@@ -291,6 +303,10 @@
               <span>сложные пожелания согласовываем с производством</span>
             </li>
           </ul>
+          <a class="ny-hero__video-link" href="#nyVideo">
+            <span class="ny-hero__video-ico" aria-hidden="true">&#9654;</span>
+            <span>Смотреть видеообзор меню</span>
+          </a>
         </div>
         <div class="ny-hero__media">
           <img src="/assets/new-year/hero-table.webp" alt="Блюда новогоднего стола от Твой Выбор" width="890" height="850" loading="eager" fetchpriority="high">
@@ -455,6 +471,29 @@
           <img src="/assets/icons/arrow-white.svg" alt="" width="24" height="24" aria-hidden="true">
         </button>
       </aside>
+    </div>
+  </section>
+
+  <!-- Видеообзор новогоднего меню -->
+  <section class="ny-video" id="nyVideo" aria-labelledby="nyVideoTitle">
+    <div class="container">
+      <div class="ny-video__box">
+        <div class="ny-video__content">
+          <p class="ny-hero__badge">Видеообзор</p>
+          <h2 class="ny-video__title" id="nyVideoTitle">Посмотрите блюда новогоднего меню вживую</h2>
+          <p class="ny-video__text">Показываем реальную подачу, нарезку и порции праздничных блюд: сельдь под шубой и оливье в рулете, цезарь с креветкой, утиные окорочка и куриный рулет с грибами. Предзаказ принимаем минимум за 2 дня до 15 января с доставкой по Сургуту.</p>
+          <a class="btn btn--primary ny-video__cta" href="#nyTabs">
+            <span>Перейти к выбору блюд</span>
+            <img src="/assets/icons/arrow-white.svg" alt="" width="24" height="24" aria-hidden="true">
+          </a>
+        </div>
+        <div class="ny-video__media">
+          <video class="ny-video__player" controls preload="none" playsinline poster="/assets/new-year/ny-menu-video-poster.webp" width="720" height="1280" aria-label="Видеообзор блюд новогоднего меню Твой Выбор">
+            <source src="/assets/new-year/ny-menu-video.mp4" type="video/mp4">
+            Ваш браузер не поддерживает воспроизведение видео.
+          </video>
+        </div>
+      </div>
     </div>
   </section>
 
