@@ -928,6 +928,49 @@
     else window.addEventListener('load', startDeferred, { once: true });
   }
 
+  /* =======================================================
+     ВИДЕООБЗОР: КНОПКА PLAY И ПЕРЕХОД К БЛЮДАМ ИЗ ВИДЕО
+     ======================================================= */
+  const nyVideoPlayer = $('#nyVideoPlayer');
+  const nyVideoPlay = $('#nyVideoPlay');
+  if (nyVideoPlayer && nyVideoPlay) {
+    nyVideoPlay.addEventListener('click', () => {
+      const promise = nyVideoPlayer.play();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(() => {});
+      }
+    });
+    nyVideoPlayer.addEventListener('play', () => {
+      nyVideoPlay.hidden = true;
+    });
+    nyVideoPlayer.addEventListener('ended', () => {
+      nyVideoPlay.hidden = false;
+    });
+  }
+
+  $$('[data-jump-dish]').forEach(link => {
+    link.addEventListener('click', e => {
+      const id = link.dataset.jumpDish;
+      if (!id || !DISH_MAP[id]) return;
+      if (state.cat !== 'all' && state.cat !== DISH_MAP[id].cat) {
+        state.cat = 'all';
+        if (nyTabs) {
+          $$('[data-cat]', nyTabs).forEach(t => {
+            const on = t.dataset.cat === 'all';
+            t.classList.toggle('is-on', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+        }
+        renderGrid();
+      }
+      const target = document.getElementById(`dish-${id}`);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
   const requestedCity = new URLSearchParams(location.search).get('city');
   selectCity(INSTAGRAM_BY_CITY[requestedCity] ? requestedCity : 'Сургут');
   initDeliveryDates();

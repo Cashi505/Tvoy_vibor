@@ -23,7 +23,7 @@
 <link rel="icon" href="/assets/img/logo.webp">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/novogodnee-menu/menu.css?v=20261229">
+<link rel="stylesheet" href="/novogodnee-menu/menu.css?v=20261229b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -481,17 +481,59 @@
         <div class="ny-video__content">
           <p class="ny-hero__badge">Видеообзор</p>
           <h2 class="ny-video__title" id="nyVideoTitle">Посмотрите блюда новогоднего меню вживую</h2>
-          <p class="ny-video__text">Показываем реальную подачу, нарезку и порции праздничных блюд: сельдь под шубой и оливье в рулете, цезарь с креветкой, утиные окорочка и куриный рулет с грибами. Предзаказ принимаем минимум за 2 дня до 15 января с доставкой по Сургуту.</p>
-          <a class="btn btn--primary ny-video__cta" href="#nyTabs">
-            <span>Перейти к выбору блюд</span>
-            <img src="/assets/icons/arrow-white.svg" alt="" width="24" height="24" aria-hidden="true">
-          </a>
+          <p class="ny-video__text">Реальная подача, нарезка и порции. Нажмите на блюдо, чтобы сразу перейти к выбору веса:</p>
+          <div class="ny-video__dishes">
+            <a class="ny-video__dish" href="#dish-olivie-govyadina" data-jump-dish="olivie-govyadina">
+              <img class="ny-video__dish-img" src="/assets/new-year/olivie-govyadina.webp" alt="Оливье с говядиной в рулете" width="62" height="62" loading="lazy">
+              <div class="ny-video__dish-body">
+                <div class="ny-video__dish-name">Оливье с говядиной в рулете</div>
+                <div class="ny-video__dish-price">149&nbsp;₽ / 100 г</div>
+              </div>
+              <span class="ny-video__dish-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="ny-video__dish" href="#dish-shuba" data-jump-dish="shuba">
+              <img class="ny-video__dish-img" src="/assets/new-year/shuba.webp" alt="Сельдь под шубой в рулете" width="62" height="62" loading="lazy">
+              <div class="ny-video__dish-body">
+                <div class="ny-video__dish-name">Сельдь под шубой в рулете</div>
+                <div class="ny-video__dish-price">159&nbsp;₽ / 100 г</div>
+              </div>
+              <span class="ny-video__dish-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="ny-video__dish" href="#dish-cezar-krevetka" data-jump-dish="cezar-krevetka">
+              <img class="ny-video__dish-img" src="/assets/new-year/cezar-krevetka.webp?v=20261212c" alt="Цезарь с креветкой" width="62" height="62" loading="lazy">
+              <div class="ny-video__dish-body">
+                <div class="ny-video__dish-name">Цезарь с креветкой</div>
+                <div class="ny-video__dish-price">199&nbsp;₽ / 100 г</div>
+              </div>
+              <span class="ny-video__dish-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="ny-video__dish" href="#dish-utinye-okorochka" data-jump-dish="utinye-okorochka">
+              <img class="ny-video__dish-img" src="/assets/new-year/utinye-okorochka.webp" alt="Утиные окорочка в соусе" width="62" height="62" loading="lazy">
+              <div class="ny-video__dish-body">
+                <div class="ny-video__dish-name">Утиные окорочка в соусе</div>
+                <div class="ny-video__dish-price">399&nbsp;₽ / 100 г</div>
+              </div>
+              <span class="ny-video__dish-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div class="ny-video__actions">
+            <a class="btn btn--primary ny-video__cta" href="#nyTabs">
+              <span>Перейти к выбору блюд</span>
+              <img src="/assets/icons/arrow-white.svg" alt="" width="24" height="24" aria-hidden="true">
+            </a>
+            <span class="ny-video__more">и ещё 3 блюда в меню выше</span>
+          </div>
         </div>
         <div class="ny-video__media">
-          <video class="ny-video__player" controls preload="none" playsinline poster="/assets/new-year/ny-menu-video-poster.webp" width="720" height="1280" aria-label="Видеообзор блюд новогоднего меню Твой Выбор">
-            <source src="/assets/new-year/ny-menu-video.mp4" type="video/mp4">
-            Ваш браузер не поддерживает воспроизведение видео.
-          </video>
+          <div class="ny-video__frame" id="nyVideoFrame">
+            <video class="ny-video__player" id="nyVideoPlayer" controls preload="none" playsinline poster="/assets/new-year/ny-menu-video-poster.webp" width="720" height="1280" aria-label="Видеообзор блюд новогоднего меню Твой Выбор">
+              <source src="/assets/new-year/ny-menu-video.mp4" type="video/mp4">
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+            <button class="ny-video__play" id="nyVideoPlay" type="button" aria-label="Запустить видеообзор">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.86-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -625,6 +667,6 @@
   <button class="btn btn--primary btn--sm cookie__btn" type="button" id="cookieAccept">Понятно</button>
 </aside>
 
-<script src="/novogodnee-menu/menu.js?v=20261212c"></script>
+<script src="/novogodnee-menu/menu.js?v=20261229"></script>
 </body>
 </html>
