@@ -929,10 +929,27 @@
   }
 
   /* =======================================================
-     ВИДЕООБЗОР: КНОПКА PLAY И ПЕРЕХОД К БЛЮДАМ ИЗ ВИДЕО
+     ВИДЕООБЗОР: КНОПКА PLAY И ПЕРЕМОТКА ПО ТАЙМКОДАМ
      ======================================================= */
   const nyVideoPlayer = $('#nyVideoPlayer');
+  const nyVideoFrame = $('#nyVideoFrame');
   const nyVideoPlay = $('#nyVideoPlay');
+  const seekButtons = $$('[data-seek]');
+
+  const setActiveSeek = sec => {
+    let activeBtn = null;
+    seekButtons.forEach(btn => {
+      const start = Number(btn.dataset.seek);
+      if (sec >= start && (!activeBtn || start > Number(activeBtn.dataset.seek))) {
+        activeBtn = btn;
+      }
+    });
+    seekButtons.forEach(btn => {
+      btn.classList.toggle('is-active', btn === activeBtn);
+      btn.setAttribute('aria-pressed', String(btn === activeBtn));
+    });
+  };
+
   if (nyVideoPlayer && nyVideoPlay) {
     nyVideoPlay.addEventListener('click', () => {
       const promise = nyVideoPlayer.play();
@@ -945,28 +962,52 @@
     });
     nyVideoPlayer.addEventListener('ended', () => {
       nyVideoPlay.hidden = false;
+      seekButtons.forEach(btn => {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+    });
+    nyVideoPlayer.addEventListener('timeupdate', () => {
+      setActiveSeek(nyVideoPlayer.currentTime);
     });
   }
 
-  $$('[data-jump-dish]').forEach(link => {
-    link.addEventListener('click', e => {
-      const id = link.dataset.jumpDish;
-      if (!id || !DISH_MAP[id]) return;
-      if (state.cat !== 'all' && state.cat !== DISH_MAP[id].cat) {
-        state.cat = 'all';
-        if (nyTabs) {
-          $$('[data-cat]', nyTabs).forEach(t => {
-            const on = t.dataset.cat === 'all';
-            t.classList.toggle('is-on', on);
-            t.setAttribute('aria-selected', String(on));
-          });
+  seekButtons.forEach(btn => {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      if (!nyVideoPlayer) return;
+      const targetSec = Number(btn.dataset.seek);
+      if (!Number.isFinite(targetSec)) return;
+
+      seekButtons.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+
+      const jumpAndPlay = () => {
+        try {
+          nyVideoPlayer.currentTime = targetSec;
+        } catch (_) {}
+        const p = nyVideoPlayer.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (Math.abs(nyVideoPlayer.currentTime - targetSec) > 1.5) {
+              try { nyVideoPlayer.currentTime = targetSec; } catch (_) {}
+            }
+          }).catch(() => {});
         }
-        renderGrid();
+      };
+
+      if (nyVideoPlayer.readyState >= 1) {
+        jumpAndPlay();
+      } else {
+        nyVideoPlayer.addEventListener('loadedmetadata', jumpAndPlay, { once: true });
+        nyVideoPlayer.load();
       }
-      const target = document.getElementById(`dish-${id}`);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      if (nyVideoFrame && window.innerWidth <= 900) {
+        nyVideoFrame.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
   });
