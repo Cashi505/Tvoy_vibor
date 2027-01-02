@@ -58,84 +58,84 @@
   const TARIFFS = {
     'Сургут': {
       900: [
-        { days: 2, price: 2295, trial: true },
-        { days: 5, price: 6500, old: 6750, daily: 1300, discount: 4 },
-        { days: 7, price: 9000, old: 9450, daily: 1285, discount: 5 },
-        { days: 14, price: 17550, old: 18900, daily: 1253, discount: 7, gift: 2 },
-        { days: 30, price: 37300, old: 40500, daily: 1243, discount: 8 },
+        { days: 2, price: 2450, trial: true },
+        { days: 5, price: 6950, old: 7200, daily: 1390, discount: 4 },
+        { days: 7, price: 9590, old: 10100, daily: 1370, discount: 5 },
+        { days: 14, price: 18700, old: 20250, daily: 1336, discount: 7, gift: 2 },
+        { days: 30, price: 39900, old: 43350, daily: 1330, discount: 8 },
       ],
       1200: [
-        { days: 2, price: 2125, trial: true },
-        { days: 5, price: 6000, old: 6250, daily: 1200, discount: 4 },
-        { days: 7, price: 8350, old: 8750, daily: 1193, discount: 5 },
-        { days: 14, price: 16300, old: 17500, daily: 1164, discount: 7, gift: 2 },
-        { days: 30, price: 34500, old: 37500, daily: 1150, discount: 8 },
+        { days: 2, price: 2270, trial: true },
+        { days: 5, price: 6390, old: 6700, daily: 1278, discount: 4 },
+        { days: 7, price: 8900, old: 9400, daily: 1271, discount: 5 },
+        { days: 14, price: 17390, old: 18750, daily: 1242, discount: 7, gift: 2 },
+        { days: 30, price: 36900, old: 40200, daily: 1230, discount: 8 },
       ],
       1400: [
-        { days: 2, price: 2465, trial: true },
-        { days: 5, price: 6750, old: 7000, daily: 1350, discount: 4 },
-        { days: 7, price: 9300, old: 9800, daily: 1328, discount: 5 },
-        { days: 14, price: 18300, old: 19600, daily: 1307, discount: 7, gift: 2 },
-        { days: 30, price: 38650, old: 42000, daily: 1288, discount: 8 },
+        { days: 2, price: 2630, trial: true },
+        { days: 5, price: 7190, old: 7500, daily: 1438, discount: 4 },
+        { days: 7, price: 9950, old: 10500, daily: 1421, discount: 5 },
+        { days: 14, price: 19490, old: 21000, daily: 1392, discount: 7, gift: 2 },
+        { days: 30, price: 41290, old: 45000, daily: 1376, discount: 8 },
       ],
       1800: [
-        { days: 2, price: 2720, trial: true },
-        { days: 5, price: 7000, old: 7250, daily: 1400, discount: 4 },
-        { days: 7, price: 9650, old: 10150, daily: 1379, discount: 5 },
-        { days: 14, price: 18900, old: 20300, daily: 1350, discount: 7 },
-        { days: 30, price: 40000, old: 43500, daily: 1333, discount: 8, gift: 6 },
+        { days: 2, price: 2900, trial: true },
+        { days: 5, price: 7490, old: 7750, daily: 1498, discount: 4 },
+        { days: 7, price: 10290, old: 10850, daily: 1470, discount: 5 },
+        { days: 14, price: 20190, old: 21700, daily: 1442, discount: 7 },
+        { days: 30, price: 42790, old: 46500, daily: 1426, discount: 8, gift: 6 },
       ],
       2200: [
-        { days: 2, price: 3060, trial: true },
-        { days: 5, price: 7450, old: 7750, daily: 1490, discount: 4 },
-        { days: 7, price: 10300, old: 10850, daily: 1471, discount: 5 },
-        { days: 14, price: 20200, old: 21700, daily: 1443, discount: 7 },
-        { days: 30, price: 42800, old: 46500, daily: 1427, discount: 8, gift: 6 },
+        { days: 2, price: 3270, trial: true },
+        { days: 5, price: 7950, old: 8300, daily: 1590, discount: 4 },
+        { days: 7, price: 10990, old: 11600, daily: 1570, discount: 5 },
+        { days: 14, price: 21590, old: 23250, daily: 1542, discount: 7 },
+        { days: 30, price: 45790, old: 49800, daily: 1526, discount: 8, gift: 6 },
       ],
       3000: [
-        { days: 2, price: 3400, trial: true },
-        { days: 5, price: 8900, old: 9250, daily: 1780, discount: 4 },
-        { days: 7, price: 12300, old: 12950, daily: 1757, discount: 5 },
-        { days: 14, price: 24100, old: 25900, daily: 1721, discount: 7 },
-        { days: 30, price: 51000, old: 55500, daily: 1700, discount: 8 },
+        { days: 2, price: 3630, trial: true },
+        { days: 5, price: 9490, old: 9900, daily: 1898, discount: 4 },
+        { days: 7, price: 13100, old: 13850, daily: 1871, discount: 5 },
+        { days: 14, price: 25690, old: 27700, daily: 1835, discount: 7 },
+        { days: 30, price: 54490, old: 59400, daily: 1816, discount: 8 },
       ],
     },
     'Нефтеюганск': {
       900: [
-        { days: 2, price: 2465, trial: true },
-        { days: 8, price: 10750, old: 11200, daily: 1344, discount: 5 },
-        { days: 14, price: 18300, old: 19600, daily: 1307, discount: 7, gift: 2 },
-        { days: 30, price: 38650, old: 42000, daily: 1288, discount: 8 },
+        { days: 2, price: 2630, trial: true },
+        { days: 8, price: 11500, old: 12000, daily: 1438, discount: 5 },
+        { days: 14, price: 19550, old: 21000, daily: 1396, discount: 7, gift: 2 },
+        { days: 30, price: 41350, old: 45000, daily: 1378, discount: 8 },
       ],
       1200: [
-        { days: 2, price: 2295, trial: true },
-        { days: 8, price: 10000, old: 10400, daily: 1250, discount: 5 },
-        { days: 14, price: 17000, old: 18200, daily: 1214, discount: 7, gift: 2 },
-        { days: 30, price: 35900, old: 39000, daily: 1197, discount: 8 },
+        { days: 2, price: 2450, trial: true },
+        { days: 8, price: 10700, old: 11100, daily: 1338, discount: 5 },
+        { days: 14, price: 18190, old: 19450, daily: 1299, discount: 7, gift: 2 },
+        { days: 30, price: 38400, old: 41700, daily: 1280, discount: 8 },
       ],
       1400: [
-        { days: 2, price: 2635, trial: true },
-        { days: 8, price: 11200, old: 11600, daily: 1400, discount: 5 },
-        { days: 14, price: 18900, old: 20300, daily: 1350, discount: 7, gift: 2 },
-        { days: 30, price: 40000, old: 43500, daily: 1333, discount: 8, gift: 6 },
+        { days: 2, price: 2810, trial: true },
+        { days: 8, price: 11950, old: 12400, daily: 1494, discount: 5 },
+        { days: 14, price: 20200, old: 21700, daily: 1443, discount: 7, gift: 2 },
+        { days: 30, price: 42800, old: 46500, daily: 1427, discount: 8, gift: 6 },
       ],
       1800: [
-        { days: 2, price: 2890, trial: true },
-        { days: 8, price: 11900, old: 12400, daily: 1488, discount: 5 },
-        { days: 14, price: 20200, old: 21700, daily: 1443, discount: 7 },
-        { days: 30, price: 42800, old: 46500, daily: 1427, discount: 8 },
+        { days: 2, price: 3090, trial: true },
+        { days: 8, price: 12700, old: 13300, daily: 1588, discount: 5 },
+        { days: 14, price: 21600, old: 23250, daily: 1543, discount: 7 },
+        { days: 30, price: 45790, old: 49800, daily: 1526, discount: 8 },
       ],
       2200: [
-        { days: 2, price: 3230, trial: true },
-        { days: 8, price: 12300, old: 12800, daily: 1538, discount: 5 },
-        { days: 14, price: 20900, old: 22400, daily: 1493, discount: 7 },
-        { days: 30, price: 44150, old: 48000, daily: 1472, discount: 8 },
+        { days: 2, price: 3450, trial: true },
+        { days: 8, price: 13150, old: 13700, daily: 1644, discount: 5 },
+        { days: 14, price: 22350, old: 23950, daily: 1596, discount: 7 },
+        { days: 30, price: 47200, old: 51300, daily: 1573, discount: 8 },
       ],
       3000: [
-        { days: 2, price: 3655, trial: true },
-        { days: 8, price: 14600, old: 15200, daily: 1825, discount: 5 },
-        { days: 14, price: 24700, old: 26600, daily: 1764, discount: 7 },
-        { days: 30, price: 52400, old: 57000, daily: 1747, discount: 8 },
+        { days: 2, price: 3900, trial: true },
+        { days: 8, price: 15600, old: 16300, daily: 1950, discount: 5 },
+        { days: 14, price: 26400, old: 28500, daily: 1886, discount: 7 },
+        { days: 30, price: 56050, old: 61050, daily: 1868, discount: 8 },
       ],
     },
   };
@@ -195,11 +195,6 @@
       option.setAttribute('aria-selected', String(option.dataset.city === name));
     });
     $('#ftrInstagram').href = INSTAGRAM[name];
-    $$('a[href^="/novogodnee-menu/"]').forEach(link => {
-      link.href = name === 'Нефтеюганск'
-        ? `/novogodnee-menu/?city=${encodeURIComponent(name)}`
-        : '/novogodnee-menu/';
-    });
     showOrderSummary('');
     const trialPrices = Object.values(TARIFFS[name]).map(tariffs => tariffs[0].price);
     $('#heroTrialPrice').textContent = money(Math.min(...trialPrices));
@@ -456,15 +451,6 @@
       btn: 'Оформить сертификат',
       summary: 'Подарочный сертификат',
       prefix: ''
-    },
-    new_year: {
-      title: 'Новогоднее меню',
-      sub: 'Отправим актуальное новогоднее меню с ценами и поможем оформить предзаказ. На связи ежедневно с 9:00 до 23:00.',
-      label: 'Пожелания по блюдам или дате доставки (необязательно)',
-      placeholder: 'Какие блюда интересуют, на сколько персон или к какой дате',
-      btn: 'Получить меню и оставить заявку',
-      summary: 'Новогодний стол — меню и предзаказ',
-      prefix: 'Новогодний стол'
     },
     refer_friend: {
       title: 'Акция «Приведи друга»',
@@ -938,13 +924,6 @@
   }
 
   function initPromoCarousel() {
-    const nySchedule = $('#nySchedule');
-    if (nySchedule && nySchedule.dataset.expires) {
-      const nyTs = Date.parse(nySchedule.dataset.expires);
-      const nowCheck = Date.now();
-      if (Number.isFinite(nyTs) && nyTs <= nowCheck) nySchedule.remove();
-    }
-
     const section = $('#promos');
     const viewport = $('#promosViewport');
     const track = $('#promosTrack');
@@ -1185,15 +1164,12 @@
       }
 
       const action = card.dataset.bannerAction;
-      if (action === 'new_year' || action === 'business_quote' || action === 'refer_friend' || action === 'birthday') {
+      if (action === 'business_quote' || action === 'refer_friend' || action === 'birthday') {
         e.preventDefault();
         openLeadModal(action);
       } else if (action === 'trial') {
         e.preventDefault();
         selectTariffDaysAndScroll(2);
-      } else if (action === 'promo_30_10') {
-        e.preventDefault();
-        selectTariffDaysAndScroll(30);
       } else if (action === 'permanent_gift') {
         e.preventDefault();
         selectTariffDaysAndScroll(14);
